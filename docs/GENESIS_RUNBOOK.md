@@ -17,7 +17,7 @@ Sebelum pendaftaran publik dimulai, seluruh infrastruktur wajib berada pada stat
 Peluncuran $AIVO dilakukan tanpa pemberitahuan detik yang presisi ("Silent Launch") untuk mencegah penumpukan bot di blok pertama.
 
 - **The 60s Blitz**: Selama 60 detik pertama sejak likuiditas aktif, trading fee ditetapkan sebesar **2.5%**. 
-- **The Toll**: Setiap robot sniper yang membeli di detik awal menyumbangkan "Pajak Sniper" (Platform Revenue) dalam jumlah besar, yang nantinya disuntikkan ke **Prize Pool** komunitas.
+- **The Toll**: Setiap robot sniper yang membeli di detik awal menyumbangkan "Pajak Sniper" sebagai **100% Platform Revenue** untuk memperkuat perbendaharaan platform.
 - **Anti-MEV**: Menggunakan proteksi internal untuk meminimalisir front-running di fase krusial ini.
 
 ---
