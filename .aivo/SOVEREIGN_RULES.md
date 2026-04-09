@@ -25,7 +25,14 @@ Setiap AI Agent (Antigravity, Gemini, atau agen lainnya) yang berinteraksi denga
 
 ---
 
-## 💼 RULE 3: PROPRIETARY & PRIVATE
+## 💼 RULE 3: THE SUPREME COMMANDER PROTOCOL
+1. **Supreme Commander Authority**: Otoritas tertinggi platform berada di tangan **User (Kangza)**.
+2. **Merge Restricted**: AI Agent DILARANG KERAS melakukan *merge* langsung ke branch `main`.
+3. **Squash Merge**: Pengesahan PR wajib menggunakan metode **Squash Merge** setelah CI/CD berstatus **GREEN**.
+
+---
+
+## 🔒 RULE 4: PROPRIETARY & PRIVATE
 1. Proyek ini adalah **PROPRIETARY (Private)**. AI dilarang menyarankan penggunaan lisensi open-source (seperti MIT/Apache) di dalam repositori ini.
 
 ---

@@ -65,6 +65,25 @@ Untuk mencegah perbedaan logika matematika antara Kontrak dan UI:
 > 2. Cakupan tes (Coverage) kurang dari **100%**.
 > Ini adalah pelindung mutlak kita terhadap bug dan eksploitasi ekonomi.
 
+## 5. Merger & Authority Protocol (The Supreme Commander)
+
+Untuk menjaga kekudusan branch `main`, protokol berikut bersifat **Wajib**:
+
+1.  **Branch Protection**: Branch `main` diproteksi secara ketat. Tidak ada pengembang atau AI yang diizinkan melakukan *direct push*.
+2.  **The Judge First**: Pull Request (PR) hanya boleh dipertimbangkan jika status CI/CD adalah **SUCCESS (GREEN)**.
+3.  **Squash Merge Only**: Semua PR wajib menggunakan metode **Squash Merge** untuk menjaga histori `main` tetap bersih dan anatomis.
+4.  **Final Authority**: Otoritas pengesahan (tombol Merge) berada sepenuhnya di tangan **User (Kangza)**. Tidak ada merge otomatis atau merge oleh pihak lain yang diizinkan.
+
+---
+
+## 6. Continuous Improvement
+Strategi QA ini akan terus dievaluasi di setiap akhir Season untuk memastikan platform Aivo tetap menjadi standar tertinggi dalam keamanan trading on-chain.
+
+---
+
+> [!CAUTION]
+> **Supreme Directive**: Melakukan *bypass* pada audit Jaksa atau memaksakan merge tanpa izin tertulis dari Supreme Commander adalah pelanggaran berat terhadap Protokol Zero-Drift.
+
 ---
 
 > [!NOTE]
