@@ -245,7 +245,7 @@ export const SeasonParticipantSchema = z.object({
   protectionPoints: z.number().int().default(0),
   winStreak: z.number().int().default(0),
   netPnlMonad: z.string(), // BigInt
-  wrsScore: z.number().describe("Weighted Reward Score for Prize Pool"),
+  wrsScore: z.number().describe("Weighted Reward Score for Ecosystem Pool"),
 });
 ```
 

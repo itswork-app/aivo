@@ -47,8 +47,7 @@ Ketika token sudah lulus dan berada di DEX luar:
 - **Graduation Tax**: Potongan **5,000 MON** dari pool likuiditas saat migrasi.
 - **Protocol Fee (0.5%)**: Tetap ditarik dari setiap trade di platform aivo.sh.
     - **0.3% Platform Revenue**.
-    - 0.1% LP Support.
-    - 0.1% Creator.
+    - **0.2% Ecosystem Reward Pool** (25/25/20/20/10).
 - **LP Reward Management**:
     - **20% Platform Management Fee** dari seluruh trading fee yang dihasilkan LP di DEX luar.
     - 80% dibagikan ke $AIVO Stakers sebagai *Real Yield*.
@@ -103,14 +102,13 @@ graph LR
     Sub[B2B Customers] -->|API Fees| BuyBack[Buy-back & Lock]
     RWA[Physical Merchants] -->|AivoPay Fees| Vault[AivoVault]
     TokenDeath[Token Fails] -->|Graveyard Monad| Vault
-    Vault -->|25%| Dividends[MONAD Dividends]
-    Vault -->|25%| LP[AIVO/MONAD Liquidity]
-    Trade[Arena Trades] -->|Fee 1.2%| Platform[Platform Revenue]
-    Trade -->|Fee 0.3%| PrizePool[Ranked Prize Pool]
+    Vault -->|20% Platform Fee| Platform[Platform Revenue]
+    Vault -->|80% Ecosystem Pool| EcosystemPool[Ecosystem Reward Pool]
+    EcosystemPool -->|Distribusi 25/25/20/20/10| AivoRewards[$AIVO Payouts]
     
-    Dividends -->|Feeds| Stakers[$AIVO Stakers]
-    LP -->|Stabilizes| Price[$AIVO Price Floor]
-    PrizePool -->|Rewards| Traders[Top Traders]
+    AivoRewards -->|Feeds| Stakers[$AIVO Stakers]
+    AivoRewards -->|Stabilizes| Price[$AIVO Price Floor]
+    AivoRewards -->|Rewards| Traders[Top Traders]
     Platform -->|Profit| Founder[The House/Owner]
     BuyBack -->|Seeds Future DEX| Vault
 ```

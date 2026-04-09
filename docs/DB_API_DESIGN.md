@@ -21,7 +21,7 @@ Tabel ini mengelola identitas dan kemajuan pemain dengan integrasi **Privy** unt
     - Selama sesi aktif, transaksi dikirim tanpa popup tambahan (One-Click) menggunakan delegated session keys.
 - **`admin_logs`**: `id`, `admin_id`, `action_type`, `target_id`, `description`, `timestamp`.
 - **`ranks`**: `id`, `name` (Warrior/Epic/Mythic), `min_pnl_threshold`, `fee_multiplier`.
-- **`leaderboards`**: `id`, `user_id`, `season_id`, `net_pnl`, `trading_volume`.
+- **`leaderboards`**: `id`, `user_id`, `season_id`, `warrior_volume`, `strategist_pnl`, `support_staking_score`, `summoner_creator_score`, `wrs_total`.
 
 ### B. Arena & Token Management
 Tabel untuk melacak setiap token yang lahir dan performanya.

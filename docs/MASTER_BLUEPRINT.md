@@ -38,7 +38,7 @@ graph TB
 | **Graduation** | One-time Migration Tax. | **5,000 MON Platform Revenue.** |
 | **B2B Service** | API/SDK Subscription. | **50% Platform Revenue**, 50% $AIVO Buy-back & **Time-Lock**. |
 | **The Graveyard** | Sisa Likuiditas (MONAD). | **20% Platform Fee**, 80% Ecosystem Pool ($AIVO 25/25/20/20/10). |
-| **Post-Graduate Fee** | Pajak Protocol 0.5%. | **0.3% Platform Revenue**, 0.1% LP, 0.1% Creator. |
+| **Post-Graduate Fee** | Pajak Protocol 0.5%. | **0.3% Platform Revenue**, 0.2% Ecosystem Pool (25/25/20/20/10). |
 | **LP Management** | Fee dari DEX Luar. | **20% Platform Fee (Murni)**, 80% $AIVO Stakers. |
 
 ## 3. MEKANISME GRAVEYARD LIQUIDITY RECYCLING
@@ -46,10 +46,9 @@ Ini adalah jantung dari ekonomi $AIVO. Sisa likuiditas (MONAD) dari token yang m
 
 **A. Di Fase Arena (Token Gagal Lulus)**
 Jika token gagal mencapai target dalam 24 jam, seluruh sisa MON di bonding curve ditarik:
-- **50% ke Prize Pool**: Menambah hadiah untuk pemain Ranked musim tersebut.
-- **50% ke $AIVO Support**:
-  - **25% Real Yield**: Dibagikan dalam bentuk MON mentah kepada $AIVO Stakers.
-  - **25% Auto-LP**: Digunakan untuk membeli $AIVO dari market, lalu dikawinkan dengan sisa MON untuk menambah kedalaman Liquidity Pool $AIVO/MONAD.
+- **20% Platform Fee**: Revenue murni perbendaharaan.
+- **80% Ecosystem Pool ($AIVO)**:
+  - **Socialized Rewards**: Dibagikan 25/25/20/20/10 (Warriors, Strategists, Support, Summoners, Floor Guard).
 
 **B. Di Fase Post-Graduate (Token Lulus Tapi Mati)**
 Jika token sudah di DEX luar (Managed LP) tapi volume perdagangan < threshold selama 30 hari:
@@ -142,7 +141,7 @@ Semua service wajib mengikuti skema penulisan berikut:
 
 - **In-Game Volatility Control**: Penggunaan Kurva Linear dengan 50,000 MON Virtual sebagai **Bantalan (Cushion)** harga untuk mencegah *dumping* ekstrim.
 - **Honeypot-Proof Standard**: Semua token lahir dari `AivoFactory` menggunakan template ERC20 yang tidak bisa dimodifikasi oleh kreator (Fixed Tax, No Blacklists, No Renounce-scams).
-- **Creator Dump**: Jika creator membuang token secara masif, royalti 0.2% mereka dicabut dan dialokasikan ke Prize Pool.
+- **Creator Dump**: Jika creator membuang token secara masif, jatah Summoners mereka dapat dibekukan atau dialokasikan ulang ke pilar Support.
 - **Liquidity Management**: LP proyek yang lulus tidak dibakar, tetapi dikelola oleh AivoVault. Jika token inaktif 30 Hari, mekanisme Graveyard (B) akan diaktifkan secara otomatis (The Liquidity Reclamation).
 - **The Judicial Governance**: Menggunakan filosofi **"Docs as Law, CI/CD as Judge"**. Tidak ada kode yang naik ke produksi tanpa melewati pengadilan otomatis GitHub Actions (Lint, Test, Invariant).
 

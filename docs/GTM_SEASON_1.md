@@ -121,7 +121,7 @@ Seluruh pemain akan diturunkan peringkatnya untuk memulai pendakian baru. Poin P
 Hadiah tidak diberikan berdasarkan rank saat reset, melainkan berdasarkan **Highest Rank (Rank Tertinggi)** yang pernah dicapai selama musim tersebut:
 - **Exclusive Terminal Skin**: Skin antarmuka terbatas untuk Rank **Master** ke atas.
 - **Victory Badge**: Medali permanen di profil user yang menunjukkan pencapaian mereka (misal: "S1 Mythic Immortal").
-- **Season Prize Pool**: Distribusi MON langsung ke wallet berdasarkan proporsi kontribusi volume dan rank.
+- **Season Ecosystem Pool**: Distribusi $AIVO langsung ke wallet berdasarkan proporsi kontribusi dalam pilar (Warriors, Strategists, Support, Summoners).
 
 ### C. Level Persistence & Archive
 - **User Level (XP)**: **TIDAK DIRESET**. Ini adalah prestise jangka panjang.

@@ -49,15 +49,13 @@ Setiap transaksi dikenakan pajak yang dipotong langsung dari nilai MON yang masu
 ### A. Phase 1: The 60s Blitz (2.5% Fee)
 Jika `block.timestamp <= launchTime + 60s`:
 - $Fee_{Total} = C \times 0.025$
-- **$Treasury_{Platform}$** = $C \times 0.023$ (Revenue Utama dari Sniper)
-- $Royalty_{Creator}$ = $C \times 0.002$
+- **$Treasury_{Platform}$** = $C \times 0.025$ (100% Revenue Sniper Zone)
 
 ### B. Phase 2: Standard (1.2% Fee)
 Jika `block.timestamp > launchTime + 60s`:
 - $Fee_{Total} = C \times 0.012$
-- **$Treasury_{Platform}$** = $C \times 0.007$ (Revenue Murni Platform - Premium House Edge)
-- $Prize_{Pool}$ = $C \times 0.003$
-- $Royalty_{Creator}$ = $C \times 0.002$
+- **$Treasury_{Platform}$** = $C \times 0.007$ (Premium House Revenue)
+- **$Ecosystem_{Pool}$** = $C \times 0.005$ (Socialized Rewards: 25/25/20/20/10)
 
 ---
 
@@ -76,12 +74,10 @@ Saat migrasi via `AivoVault`, likuiditas dibagi dua komponen:
 
 ---
 
-## 5. Graveyard Extraction Model (Premium House)
-Jika token gagal mencapai target dalam 24 jam, sisa MON di Vault dialokasikan:
-- **Platform Management Fee**: 20% (Revenue Murni Platform).
-- **Season Prize Pool**: 30% (Hadiah kompetisi).
-- **Real Yield Dividends**: 25% (Distribusi ke $AIVO Stakers).
-- **AIVO/MON LP Support**: 25% (Pertumbuhan likuiditas token platform).
+## 5. Graveyard Extraction Model (The Sovereign Loop)
+Jika token gagal mencapai target dalam 24 jam, sisa MON dialokasikan:
+- **Platform Management Fee**: 20% (Treasury Platform).
+- **Ecosystem Reward Pool**: 80% (Dibagikan 25/25/20/20/10 dalam bentuk $AIVO).
 
 ---
 

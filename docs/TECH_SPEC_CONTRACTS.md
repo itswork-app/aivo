@@ -34,7 +34,7 @@ Mesin ekonomi yang mengelola fase perdagangan awal (*Bonding Curve*).
 - **Fungsi Utama**: Manajemen Swap (Buy/Sell), penghitungan harga real-time, dan pemantauan target likuiditas.
 - **Logic Trading**: 
   - Menggunakan **Linear Bonding Curve** untuk stabilitas harga di fase awal.
-  - Pajak 1.2% pada setiap transaksi (0.7% Platform Murni, 0.3% Prize Pool, 0.2% Creator).
+  - Pajak 1.2% pada setiap transaksi (**0.7% Platform Revenue**, **0.5% Ecosystem Pool** [25/25/20/20/10]).
 
 ### C. AivoVault.sol
 Penjaga likuiditas dan eksekutor strategi *Real Yield*.
@@ -96,8 +96,8 @@ sequenceDiagram
         Note right of Arena: FAILURE PATH (The Graveyard)
         Arena->>Vault: timeout(24h)
         Vault->>Vault: extractResidualMonad()
-        Vault->>Vault: distributeToAivoStakers(25%)
-        Vault->>Vault: addAivoLiquidity(25%)
+        Vault->>Vault: platformFee(20%)
+        Vault->>Vault: ecosystemPool(80% -> 25/25/20/20/10)
     end
 ```
 
