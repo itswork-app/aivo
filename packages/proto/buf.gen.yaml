@@ -1,0 +1,17 @@
+version: v1
+plugins:
+  # TypeScript/Connect generation
+  - name: es
+    out: ../../packages/sdk/src/gen
+    opt: target=ts
+  - name: connect-es
+    out: ../../packages/sdk/src/gen
+    opt: target=ts
+
+  # Go generation for Indexer
+  - name: go
+    out: ../../apps/indexer/internal/proto
+    opt: paths=source_relative
+  - name: connect-go
+    out: ../../apps/indexer/internal/proto
+    opt: paths=source_relative

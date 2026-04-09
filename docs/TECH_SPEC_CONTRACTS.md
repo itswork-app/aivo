@@ -108,8 +108,9 @@ sequenceDiagram
 | Parameter | Value (v1.0) | Description |
 | :--- | :--- | :--- |
 | **Trading Fee** | 1.2% / 2.5% | Pajak utama. **2.5% di 60 detik pertama**, kemudian normal 1.2%. |
-| **Creator Vesting** | Optional | Mekanisme opsional bagi creator untuk meningkatkan trust score. |
-| **Summoning Fee** | 200 MON | Biaya masuk untuk menyaring token berkualitas rendah. |
+| **MAX_GENESIS_BUY** | 5,000 MON | Batas maksimal pembelian awal kreator untuk mencegah monopoli. |
+| **Genesis Lockup** | 50% Supply | 50% dari pembelian awal dikunci hingga Graduation. |
+| **Summoning Fee** | 200 MON | Biaya masuk untuk perbendaharaan platform. |
 | **Graduation Threshold**| 1,000,000 MON | Likuiditas target sebelum migrasi otomatis ke DEX oleh Vault. |
 
 ---
