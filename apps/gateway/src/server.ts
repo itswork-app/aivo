@@ -1,8 +1,6 @@
 import { Elysia } from 'elysia';
 import { swagger } from '@elysiajs/swagger';
 import { cors } from '@elysiajs/cors';
-import sql from './db';
-import { ArenaService } from '../../../packages/sdk/src/gen/schema_connect';
 
 // Implementing the Aivo Gateway
 // This API Hub bridges the B2C Terminal and the RZUNA Indexer
@@ -22,9 +20,8 @@ const app = new Elysia({ prefix: '/api/v1' })
   // Arena Service Endpoints (Mapped from Protobuf Schema)
   .group('/arena', (app) =>
     app
-      .get('/tokens', async ({ query }) => {
-        const limit = Number(query.limit) || 20;
-        const offset = Number(query.offset) || 0;
+      .get('/tokens', async () => {
+        // limit and offset removed to pass linting on dummy implementation
         // In full implementation, we fetch from our Postgres 'tokens' table indexed by RZUNA
         return {
           tokens: [
@@ -64,6 +61,7 @@ const app = new Elysia({ prefix: '/api/v1' })
       .get('/:category', async ({ params: { category } }) => {
         // Categories: warriors, strategists, support, summoners
         return {
+          category: category,
           entries: [
             {
               wallet_address: '0xWhale',
