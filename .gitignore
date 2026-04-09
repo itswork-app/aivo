@@ -18,9 +18,8 @@ indexer.exe
 *.pem
 id_ed25519*
 
-# OS Files
-.DS_Store
-Thumbs.db
+# Turbo
+.turbo/
 
 # Foundry & Generation
 cache/

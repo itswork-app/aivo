@@ -60,9 +60,11 @@ Kita menggunakan solusi *Open-Source* yang dapat dijalankan secara mandiri dalam
 
 ---
 
-## 5. Security & Authentication (Privy Integration)
+## 5. Security & Authentication (KMS & Privy Integration)
 
-Keamanan pengguna dan aset dikelola melalui integrasi Web3 modern:
+Keamanan infrastruktur dan otonomi dompet admin dikelola oleh kombinasi HSM Cloud dan Privy:
+
+- **Google Cloud KMS (Enterprise HSM)**: Seluruh kunci utama untuk otoritas "God Mode" dan *Backend Multi-Sig* dititipkan di Google Cloud Key Management Service. Sistem tidak pernah mengekspos *Private Key* secara langsung. *Backend* menggunakan pustaka `viem` untuk mengirim *hash* transaksi ke GCP, KMS memberikan sinergi kriptografi (secp256k1) kembali ke *backend* untuk dijajakan ke jaringan Monad. Lapisan ini memastikan keamanan fisik dan pembatasan peran (*IAM Hierarchy*).
 
 - **Unified Auth (Privy)**: Integrasi Privy untuk *Social Login* dan *Embedded Wallets*. User mendapatkan fleksibilitas login namun tetap memegang kunci privat mereka.
 - **Session-based One-Click Trading (CEX UX)**: Untuk kenyamanan setara CEX, kita menggunakan **Session Keys**. User hanya perlu memberikan tanda tangan digital **sekali** di awal sesi (misal: saat membuka terminal) untuk mengizinkan aplikasi melakukan trade secara otonom dalam parameter tertentu (waktu, kontrak DEX, dan limit volume). Eksekusi "Snipe" selanjutnya berjalan instan (One-Click) tanpa popup konfirmasi.

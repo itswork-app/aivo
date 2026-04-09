@@ -7,11 +7,11 @@ Ran 3 tests for test/AivoArena.t.sol:AivoArenaTest
 [32m[PASS][0m testExecuteFailureSeizureAndRefund() (gas: 1273587)
 [32m[PASS][0m testMaxGenesisBuyRevert() (gas: 28858)
 [32m[PASS][0m testSummonWithGenesisBuy() (gas: 1243253)
-Suite result: [32mok[0m. [32m3[0m passed; [31m0[0m failed; [33m0[0m skipped; finished in 1.54ms (872.34µs CPU time)
+Suite result: [32mok[0m. [32m3[0m passed; [31m0[0m failed; [33m0[0m skipped; finished in 1.34ms (1.06ms CPU time)
 
 Ran 2 tests for test/Counter.t.sol:CounterTest
-[32m[PASS][0m testFuzz_SetNumber(uint256) (runs: 256, μ: 28822, ~: 29289)
+[32m[PASS][0m testFuzz_SetNumber(uint256) (runs: 256, μ: 28667, ~: 29289)
 [32m[PASS][0m test_Increment() (gas: 28783)
-Suite result: [32mok[0m. [32m2[0m passed; [31m0[0m failed; [33m0[0m skipped; finished in 4.99ms (4.73ms CPU time)
+Suite result: [32mok[0m. [32m2[0m passed; [31m0[0m failed; [33m0[0m skipped; finished in 6.65ms (6.32ms CPU time)
 
-Ran 2 test suites in 8.30ms (6.53ms CPU time): [32m5[0m tests passed, [31m0[0m failed, [33m0[0m skipped (5 total tests)
+Ran 2 test suites in 10.86ms (7.99ms CPU time): [32m5[0m tests passed, [31m0[0m failed, [33m0[0m skipped (5 total tests)

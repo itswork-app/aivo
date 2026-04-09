@@ -51,8 +51,17 @@ graph LR
 
 ## 4. Technical Guardrails (Security)
 
-### A. Multi-sig Integration
-Seluruh fungsi "God Mode" di Smart Contract wajib menggunakan **`AccessControl`** OpenZeppelin yang dihubungkan ke **Multi-sig Wallet** (Gnosis Safe). Tidak ada satu orang pun yang memegang kunci absolut sendirian.
+### A. Enterprise Multi-sig Integration (Google Cloud KMS)
+Seluruh fungsi "God Mode" di Smart Contract berakar dari **`AccessControl`** yang dihubungkan ke **On-Chain Multi-sig Wallet**. Namun, untuk mencapai keamanan tingkat bank (Bank-Grade Security), kunci utama para penandatangan (*Signers*) tidak disimpan di dompet fisik biasa (seperti Ledger atau Metamask). 
+
+Kunci *Signer* mutlak dikelola oleh **Google Cloud KMS (Key Management Service)**. KMS menyimpan kunci privat dalam HSM (Hardware Security Module) tersertifikasi yang tidak dapat diekstraksi ke luar cloud. 
+
+**Flow Penandatanganan (Viem Integration):**
+1. Dashboard Mission Control mensimulasikan permintaan mutasi struktur kontrak.
+2. Server backend merakit transaksi menggunakan pustaka **`viem`** (`prepareTransactionRequest`).
+3. Hash transaksi dikirim via API secara internal ke Google Cloud KMS untuk ditandatangani.
+4. Payload transaksi yang sudah sah secara Kriptografi akan dipancarkan ke RPC Monad oleh *Viem*.
+Dengan format hibrida ini, kita memiliki perisai ganda: Autentikasi Cloud IAM (Role-based KMS access) dan Verifikasi Blockchain (On-chain Threshold).
 
 ### B. RBAC (Role-Based Access Control)
 Kita membagi akses berdasarkan tanggung jawab (Segregation of Duties):
