@@ -8,10 +8,13 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
-    "lint": "turbo run lint",
+    "lint": "biome lint .",
+    "format": "biome format . --write",
+    "check": "biome check . --apply",
     "test": "turbo run test"
   },
   "devDependencies": {
+    "@biomejs/biome": "latest",
     "turbo": "latest"
   }
 }
