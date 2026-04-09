@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import "@openzeppelin/contracts/access/Ownable.sol";
-import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
-import "./AivoFactory.sol";
-import "./AivoToken.sol";
+import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
+import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+import {AivoFactory} from "./AivoFactory.sol";
+import {AivoToken} from "./AivoToken.sol";
 
 /**
  * @title AivoArena
@@ -29,7 +29,7 @@ contract AivoArena is Ownable, ReentrancyGuard {
     uint256 public constant P0_PRICE = 100000000000000; // 0.0001 MON in wei
     uint256 public constant GENESIS_LOCK_PERCENT = 50; // 50%
 
-    AivoFactory public immutable factory;
+    AivoFactory public immutable FACTORY;
     address public vault;
 
     struct ArenaToken {
@@ -49,7 +49,7 @@ contract AivoArena is Ownable, ReentrancyGuard {
     event TokensReleased(address indexed token, address indexed creator, uint256 amount);
 
     constructor(address _factory) Ownable(msg.sender) {
-        factory = AivoFactory(_factory);
+        FACTORY = AivoFactory(_factory);
     }
 
     function setVault(address _vault) external onlyOwner {
@@ -65,7 +65,7 @@ contract AivoArena is Ownable, ReentrancyGuard {
         require(genesisBuyAmount > 0, "AivoArena: Genesis Buy is mandatory");
         require(genesisBuyAmount <= MAX_GENESIS_BUY, "AivoArena: Genesis Buy exceeds limit");
         
-        address tokenAddr = factory.createToken(name, symbol, INITIAL_SUPPLY, msg.sender);
+        address tokenAddr = FACTORY.createToken(name, symbol, INITIAL_SUPPLY, msg.sender);
         
         tokens[tokenAddr] = ArenaToken({
             addr: tokenAddr,
@@ -102,7 +102,7 @@ contract AivoArena is Ownable, ReentrancyGuard {
             }
 
             // Transfer liquid part to creator, keep locked part in contract
-            ERC20(tokenAddr).transfer(msg.sender, liquid);
+            require(ERC20(tokenAddr).transfer(msg.sender, liquid), "AivoArena: Liquid transfer failed");
             
             emit Trade(tokenAddr, msg.sender, true, genesisBuyAmount, totalTokenAmount, block.timestamp);
         }
@@ -113,12 +113,13 @@ contract AivoArena is Ownable, ReentrancyGuard {
     /**
      * @dev Internal buy execution.
      */
-    function _executeBuy(address tokenAddr, uint256 monAmount, address recipient) internal {
+    function _executeBuy(address tokenAddr, uint256 monAmount, address recipient, uint256 minAmountOut) internal {
         ArenaToken storage token = tokens[tokenAddr];
         uint256 fee = _calculateFee(token, monAmount);
         uint256 netMon = monAmount - fee;
 
         uint256 tokenAmount = _getAmountOut(token, netMon, true);
+        require(tokenAmount >= minAmountOut, "AivoArena: Slippage too high");
         
         token.collectedMon += netMon;
         token.soldSupply += tokenAmount;
@@ -128,7 +129,7 @@ contract AivoArena is Ownable, ReentrancyGuard {
             require(success, "AivoArena: Fee transfer failed");
         }
 
-        ERC20(tokenAddr).transfer(recipient, tokenAmount);
+        require(ERC20(tokenAddr).transfer(recipient, tokenAmount), "AivoArena: Transfer failed");
         emit Trade(tokenAddr, recipient, true, monAmount, tokenAmount, block.timestamp);
 
         if (token.collectedMon >= GRADUATION_THRESHOLD) {
@@ -141,7 +142,7 @@ contract AivoArena is Ownable, ReentrancyGuard {
      */
     function buy(address tokenAddr, uint256 minAmountOut) external payable nonReentrant {
         require(msg.value > 0, "AivoArena: Zero payment");
-        _executeBuy(tokenAddr, msg.value, msg.sender);
+        _executeBuy(tokenAddr, msg.value, msg.sender, minAmountOut);
     }
 
     /**
@@ -161,7 +162,7 @@ contract AivoArena is Ownable, ReentrancyGuard {
         token.collectedMon -= monAmount;
         token.soldSupply -= tokenAmount;
 
-        ERC20(tokenAddr).transferFrom(msg.sender, address(this), tokenAmount);
+        require(ERC20(tokenAddr).transferFrom(msg.sender, address(this), tokenAmount), "AivoArena: TransferFrom failed");
         
         (bool success, ) = msg.sender.call{value: netMon}("");
         require(success, "AivoArena: MON transfer failed");
@@ -186,8 +187,16 @@ contract AivoArena is Ownable, ReentrancyGuard {
 
     function _getAmountOut(ArenaToken storage token, uint256 input, bool isBuy) internal view returns (uint256) {
         // Linear Integral: Area = 0.5 * m * (S2^2 - S1^2) + P0 * (S2 - S1)
-        // Simplified mapping for MVP verification
-        return (input * INITIAL_SUPPLY) / GRADUATION_THRESHOLD;
+        if (isBuy) {
+            // MON to TOKEN
+            uint256 rawAmount = (input * INITIAL_SUPPLY) / GRADUATION_THRESHOLD;
+            // Cap to remaining available supply
+            uint256 remaining = INITIAL_SUPPLY - token.soldSupply;
+            return rawAmount > remaining ? remaining : rawAmount;
+        } else {
+            // TOKEN to MON
+            return (input * GRADUATION_THRESHOLD) / INITIAL_SUPPLY;
+        }
     }
 
     function _graduate(address tokenAddr) internal {
@@ -198,7 +207,7 @@ contract AivoArena is Ownable, ReentrancyGuard {
         uint256 locked = token.lockedTokens;
         if (locked > 0) {
             token.lockedTokens = 0;
-            ERC20(tokenAddr).transfer(token.creator, locked);
+            require(ERC20(tokenAddr).transfer(token.creator, locked), "AivoArena: Release failed");
             emit TokensReleased(tokenAddr, token.creator, locked);
         }
 
@@ -223,11 +232,11 @@ contract AivoArena is Ownable, ReentrancyGuard {
             uint256 seizure = locked - refund;
 
             // 50% back to creator (Soft Landing)
-            ERC20(tokenAddr).transfer(token.creator, refund);
+            require(ERC20(tokenAddr).transfer(token.creator, refund), "AivoArena: Refund failed");
             
             // 50% seized by Vault (20/80 split handled at vault level)
             if (vault != address(0)) {
-                ERC20(tokenAddr).transfer(vault, seizure);
+                require(ERC20(tokenAddr).transfer(vault, seizure), "AivoArena: Seizure failed");
             }
             
             emit TokensReleased(tokenAddr, token.creator, refund);
