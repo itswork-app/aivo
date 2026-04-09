@@ -49,7 +49,7 @@ export const GamificationProfileSchema = z.object({
   currentXp: z.string(),
   highestRank: RankTierSchema,
 
-  // 30/30/20/20 Pillars Metrics
+  // 25/25/20/20/10 Pillars Metrics (Ecosystem Pool)
   warriorMetrics: z.object({
     totalVolume: z.string(),
     tradeCount: z.number(),

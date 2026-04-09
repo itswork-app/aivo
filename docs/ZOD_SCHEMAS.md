@@ -216,7 +216,7 @@ export const GamificationProfileSchema = z.object({
   highestRank: RankTierSchema,
   totalSeasonsPlayed: z.number().int().default(0),
 
-  // 30/30/20/20 Pillars Metrics
+  // 25/25/20/20/10 Pillars Metrics (Ecosystem Pool)
   warriorMetrics: z.object({
     totalVolume: z.string(),
     tradeCount: z.number(),

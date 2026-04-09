@@ -34,13 +34,14 @@ Setiap MON yang masuk ke platform melalui Trading Fee atau Graveyard dialokasika
     - 0.3% Ranked Prize Pool.
     - 0.2% Creator Royalty.
 
-### B. Graveyard Extraction (The Ecosystem Fuel)
+### B. Graveyard Extraction (The Sovereign Loop)
 - **20% Platform Management Fee (Revenue)**.
 - **80% Ecosystem $AIVO Reward Pool**: Dana dari Graveyard (MON) digunakan untuk membeli $AIVO di market dan dibagikan dengan proporsi:
-    - **30% The Warriors** (Volume Weighted).
-    - **30% The Strategists** (PnL Weighted).
+    - **25% The Warriors** (Volume Weighted).
+    - **25% The Strategists** (PnL Weighted).
     - **20% The Support** ($AIVO Stakers).
     - **20% The Summoners** (Creator Success Score).
+    - **10% The Floor Guard** (Auto-LP & Platform Growth).
 
 ### C. Post-Graduation Revenue (The Managed LP)
 Ketika token sudah lulus dan berada di DEX luar:
@@ -62,13 +63,14 @@ Pemegang $AIVO yang melakukan staking tidak mendapatkan "token baru" (Inflasi), 
 - **Calculation**: Reward User = `(Total MON Divident) * (User Staked Amount / Total Staked)`.
 - **Claim Frequency**: Real-time accrual, dapat diklaim kapan saja (Claimable MON).
 
-### 5. Ranked & Airdrop Distribution (30/30/20/20 $AIVO Model)
-Seluruh hadiah (Graveyard & Fees) dan Airdrop dibagikan eksklusif dalam bentuk **$AIVO** berdasarkan empat pilar keahlian:
+### 5. Ranked & Airdrop Distribution (The 25/25/20/20/10 Model)
+Seluruh hadiah (Graveyard & Fees) dan Airdrop dibagikan eksklusif dalam bentuk **$AIVO** berdasarkan lima pilar kontribusi:
 
-1. **The Warriors (30%)**: Hadiah bagi penggerak likuiditas (Volume).
-2. **The Strategists (30%)**: Hadiah bagi otak di balik profit (PnL).
+1. **The Warriors (25%)**: Hadiah bagi penggerak likuiditas (Volume).
+2. **The Strategists (25%)**: Hadiah bagi otak di balik profit (PnL).
 3. **The Support (20%)**: Hadiah bagi penjaga stabilitas ($AIVO Stakers).
 4. **The Summoners (20%)**: Hadiah bagi arsitek ekosistem (Creators).
+5. **The Floor Guard (10%)**: Pertumbuhan protokol & dukungan likuiditas otomatis.
 
 ---
 

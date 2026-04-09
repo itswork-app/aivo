@@ -9,13 +9,14 @@ Siklus pertama aivo.sh dirancang untuk menciptakan momentum awal yang masif di j
 
 ---
 
-## 2. The 4 Pillars of Progression
-Pemain berkompetisi dalam empat kategori jalur karir yang berbeda, masing-masing dengan alokasi hadiahnya sendiri (Pajak Efektif 1.2%):
+## 2. The 5 Pillars of Progression
+Pemain berkompetisi dalam lintasan karir yang berbeda, masing-masing dengan alokasi hadiahnya sendiri:
 
-1. **The Warriors (30% Pool)**: Berdasarkan **Trading Volume**.
-2. **The Strategists (30% Pool)**: Berdasarkan **Net PnL**.
+1. **The Warriors (25% Pool)**: Berdasarkan **Trading Volume**.
+2. **The Strategists (25% Pool)**: Berdasarkan **Net PnL**.
 3. **The Support (20% Pool)**: Berdasarkan **$AIVO Staking Loyalty**.
 4. **The Summoners (20% Pool)**: Berdasarkan **Creator Success Score**.
+5. **The Floor Guard (10% Pool)**: **Auto-LP Re-injection**.
 
 | Rank | Stars Required | Reward Multiplier | Visual Badge |
 | :--- | :--- | :--- | :--- |
@@ -60,10 +61,11 @@ Untuk menjaga retensi trader, kita menerapkan sistem poin tambahan:
 ## 3. Prize Pool Allocation
 Hadiah berasal dari **Arena Trading Fee** (0.3% Jatah Pool) dan **Graveyard Extractions** (30% Jatah Pool).
 
-- **30% The Warriors Pool ($AIVO)**: Dibagikan kepada Top Volume Traders.
-- **30% The Strategists Pool ($AIVO)**: Dibagikan kepada Top PnL Traders.
+- **25% The Warriors Pool ($AIVO)**: Dibagikan kepada Top Volume Traders.
+- **25% The Strategists Pool ($AIVO)**: Dibagikan kepada Top PnL Traders.
 - **20% The Support Pool ($AIVO)**: Dibagikan kepada Staker setia pemegang $AIVO.
 - **20% The Summoners Pool ($AIVO)**: Dibagikan kepada Top Token Creators.
+- **10% The Floor Guard Pool**: Digunakan untuk intervensi harga dan likuiditas protokol.
 
 ### Standardized Weighted Reward Score (WRS)
 Setiap pilar memiliki multiplier XP dan Rank sendiri:
