@@ -27,12 +27,11 @@ Tidak seperti platform launchpad tradisional yang rugi ketika token gagal, **aiv
 
 Setiap MON yang masuk ke platform melalui Trading Fee atau Graveyard dialokasikan sebagai berikut:
 
-### A. Trading Fee (Premium First-Mover)
+### A. Trading Fee (The Unified Engine)
 - **Phase 1 (The 60s Blitz):** **2.5% fee**. 
 - **Phase 2 (Standard):** **1.2% total fee**.
-    - **0.7% Platform Treasury (Revenue Anda)**.
-    - 0.3% Ranked Prize Pool.
-    - 0.2% Creator Royalty.
+    - **0.7% Platform Revenue (Treasury)**.
+    - **0.5% Ecosystem Reward Pool** ($AIVO 25/25/20/20/10).
 
 ### B. Graveyard Extraction (The Sovereign Loop)
 - **20% Platform Management Fee (Revenue)**.

@@ -59,7 +59,7 @@ Untuk menjaga retensi trader, kita menerapkan sistem poin tambahan:
 ---
 
 ## 3. Prize Pool Allocation
-Hadiah berasal dari **Arena Trading Fee** (0.3% Jatah Pool) dan **Graveyard Extractions** (30% Jatah Pool).
+Hadiah berasal dari **Arena Trading Fee** (0.5% Jatah Pool) dan **Graveyard Extractions** (30% Jatah Pool).
 
 - **25% The Warriors Pool ($AIVO)**: Dibagikan kepada Top Volume Traders.
 - **25% The Strategists Pool ($AIVO)**: Dibagikan kepada Top PnL Traders.

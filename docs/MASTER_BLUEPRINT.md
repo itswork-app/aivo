@@ -34,7 +34,7 @@ graph TB
 | Jalur Pendapatan | Input / Mekanisme | Output / Destinasi |
 | :--- | :--- | :--- |
 | **Summoning** | Creation Fee (**200 MON**). | **100% Platform Revenue.** |
-| **PvP Arena** | 1.2% Trading Fee. | **0.7% Platform Revenue**, 0.3% Pool, 0.2% Creator. |
+| **PvP Arena** | 1.2% Trading Fee. | **0.7% Platform Revenue**, 0.5% Ecosystem Pool (25/25/20/20/10). |
 | **Graduation** | One-time Migration Tax. | **5,000 MON Platform Revenue.** |
 | **B2B Service** | API/SDK Subscription. | **50% Platform Revenue**, 50% $AIVO Buy-back & **Time-Lock**. |
 | **The Graveyard** | Sisa Likuiditas (MONAD). | **20% Platform Fee**, 80% Ecosystem Pool ($AIVO 25/25/20/20/10). |
