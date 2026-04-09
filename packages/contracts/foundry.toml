@@ -5,9 +5,12 @@ libs = ["lib"]
 allow_paths = ["../../node_modules", "lib/openzeppelin-contracts"]
 
 [fuzz]
-runs = 1000
+runs = 100000
 
 [invariant]
-runs = 1000
+runs = 100000
+
+[rpc_endpoints]
+monad_testnet = "https://testnet-rpc.monad.xyz"
 
 # See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options

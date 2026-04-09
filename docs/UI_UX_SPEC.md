@@ -97,7 +97,7 @@ Untuk mencapai performa dan estetika tingkat tinggi tanpa biaya lisensi berbayar
 - **Animation Engine**: **Framer Motion** - Kunci animasi halus (Rank Badge, Hover effects, Popups).
 - **Component Primitives**: **Radix UI** - Headless components untuk kestabilan UI.
 - **Iconography**: **Lucide React** dengan integrasi efek neon/glow.
-- **Charting**: **TradingView Lightweight Charts** - Performa chart tercepat untuk perangkat mobile.
+- **Charting**: **TradingView Lightweight Charts** - Performa chart tercepat untuk perangkat mobile, ditenagai langsung oleh **Native RZUNA OHLCV Engine** untuk latensi nol.
 - **Visual Effects**: Custom Glassmorphism & Gradient Mesh (Standard CSS).
 
 ---

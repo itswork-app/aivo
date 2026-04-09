@@ -33,30 +33,34 @@ graph TB
 
 | Jalur Pendapatan | Input / Mekanisme | Output / Destinasi |
 | :--- | :--- | :--- |
-| **Summoning** | Creation Fee (**200 MON**). | **100% Platform Revenue.** |
+| **Summoning** | Creation Fee (**200 MON**). | **100% Platform Revenue (Murni).** |
 | **PvP Arena** | 1.2% Trading Fee. | **0.7% Platform Revenue**, 0.5% Ecosystem Pool (25/25/20/20/10). |
-| **Graduation** | One-time Migration Tax. | **5,000 MON Platform Revenue.** |
+| **Graduation** | Migration Tax (**5,000 MON**). | **100% Platform Revenue (Murni).** |
+| **Ambient Bridge** | 0.1% Convenience Fee on Ambient Swaps. | **0.1% Platform Revenue (Murni).** |
 | **B2B Service** | API/SDK Subscription. | **50% Platform Revenue**, 50% $AIVO Buy-back & **Time-Lock**. |
-| **The Graveyard** | Sisa Likuiditas (MONAD) & Locked Tokens. | **20% Platform Fee**, 80% Ecosystem Pool ($AIVO 25/25/20/20/10). *Kreator Gagal mendapatkan 50% Refund dari token terkunci.* |
-| **Post-Graduate Fee** | Pajak Protocol 0.5%. | **0.3% Platform Revenue**, 0.2% Ecosystem Pool (25/25/20/20/10). |
-| **LP Management** | Fee dari DEX Luar. | **20% Platform Fee (Murni)**, 80% $AIVO Stakers. |
+| **The Graveyard** | Sisa Likuiditas (MONAD) & Seized Traders. | **10% Platform Fee**, 90% Ecosystem Pool ($AIVO 25/25/20/20/10). |
+| **LP Management** | Fee dari DEX Luar. | **10% Platform Fee (Murni)**, 90% $AIVO Stakers. |
 
 ## 3. MEKANISME GRAVEYARD LIQUIDITY RECYCLING
 Ini adalah jantung dari ekonomi $AIVO. Sisa likuiditas (MONAD) dari token yang mati (baik di fase Arena maupun fase Post-Graduate) dialokasikan 100% untuk pertumbuhan platform:
 
 **A. Di Fase Arena (Token Gagal Lulus)**
-Jika token gagal mencapai target dalam 24 jam, seluruh sisa MON di bonding curve ditarik:
-- **20% Platform Fee**: Revenue murni perbendaharaan.
-- **80% Ecosystem Pool ($AIVO)**: Dana dibagikan 25/25/20/20/10 (Warriors, Strategists, Support, Summoners, Floor Guard).
-- **Creator Justice (Locked Tokens)**: 
-    - 50% dari token yang terkunci dikembalikan ke Kreator (*Soft Landing*).
-    - 50% sisanya disita protokol (dibagi 20% Platform / 80% Ecosystem).
+Jika token gagal mencapai target dalam 7 hari, seluruh sisa MON di bonding curve ditarik:
+- **Creator Soft Landing**: 75% dari nilai token terkunci dikembalikan dalam bentuk **MON Cash**.
+- **Platform Sovereign Seizure**: 25% sisanya dari nilai token terkunci disita **100% untuk Platform Treasury** (Murni).
+- **Socialized Seizure**: Seluruh sisa MON milik Trader disita dan dikirim ke Vault untuk dibagi **10% Platform / 90% Ecosystem**.
+- **The Digital Memento (Hiasan)**:
+    - Token yang sisa di wallet user tidak dihapus, melainkan tetap ada sebagai koleksi sejarah (Zero Liquidity).
+    - Status token di Terminal Aivo ditandai sebagai **[GRAVEYARD/DEAD]**.
 
 **B. Di Fase Post-Graduate (Token Lulus Tapi Mati)**
-Jika token sudah di DEX luar (Managed LP) tapi volume perdagangan < threshold selama 30 hari:
-- **The Liquidity Reclamation**: AivoVault menarik LP dari DEX luar.
-- **The Injection**: Seluruh nilai MON yang ditarik disuntikkan 100% ke dalam Liquidity Pool $AIVO/MONAD.
-- **Efek**: Semakin banyak "proyek sampah" yang mati di jaringan Monad, semakin tebal likuiditas $AIVO. Harga $AIVO menjadi punya "lantai" yang terus naik (Rising Price Floor).
+Jika volume perdagangan di DEX Ambient turun di bawah threshold selama **14-30 hari** (dipantau secara otonom oleh **Eliza OS**):
+- **The Liquidity Reclamation (The Reaper)**: Eliza OS memicu penarikan sisa LP dari Ambient menggunakan fungsi `reclaimGraduateLiquidity` di AivoVault (memerlukan persetujuan Mission Control Multi-sig).
+- **The $AIVO Influx (The Injection)**: 
+    - Seluruh MONAD hasil penarikan disuntikkan **100% ke dalam LP $AIVO/MONAD** melalui fungsi `enforceRisingPriceFloor`.
+    - **Carcass Collection**: Sisa token proyek yang mati disita **di dalam Vault** sebagai koleksi sejarah platform.
+- **Protokol Re-Inkarnasi (The Risen Dead)**: 
+    - Jika suatu saat pihak eksternal menyuntikkan likuiditas baru yang besar ke arah "Bangkai" tersebut, Platform berhak melakukan **Re-Injection** menggunakan stok token yang disita untuk menstabilkan pasar, namun Platform berhak mengambil **10% platform tax** dari setiap nilai likuiditas yang bangkit kembali.
 
 ## 4. ROLE & INTEGRASI TOKEN $AIVO DALAM OPERASIONAL
 Token $AIVO adalah pusat gravitasi. Semua aktivitas di platform harus memperkuat nilai $AIVO.
@@ -105,8 +109,8 @@ Semua service wajib mengikuti skema penulisan berikut:
 - **`DATABASE_*` / `REDIS_*`**: Koneksi data persistensi.
 
 ### Database & Caching
-- **PostgreSQL**: Relational storage.
-- **Redis**: Global pub/sub untuk sinkronisasi state antar microservices.
+- **PostgreSQL + TimescaleDB**: Relational storage dengan ekstensi time-series untuk performa charting ekstrem.
+- **Redis**: Global pub/sub untuk sinkronisasi state antar microservices dan hot-cache.
 
 ### Smart Contracts
 - **Foundry**: Framework Solidity (Logic tetap sesuai blueprint).
@@ -198,7 +202,7 @@ Untuk mencegah drift antar-layanan, kita menerapkan protokol sinkronisasi otomat
 - **Linter & Formatter**: **Biome** (Strict Mode) untuk kecepatan dan konsistensi.
 - **Zero-Trust Validation**: Setiap data yang masuk ke microservice (API/gRPC) **WAJIB** divalidasi menggunakan Zod atau Protobuf.
 - **Naming**: `PascalCase` untuk Class/Komponen, `camelCase` untuk fungsi/variabel, `SCREAMING_SNAKE_CASE` untuk Env.
-- **Persistence**: **Drizzle ORM** digunakan sebagai jembatan tunggal antara TypeScript dan PostgreSQL untuk mencegah drift skema DB.
+- **Persistence**: **GORM (Go)** digunakan untuk penulisan data masif di Indexer, sementara **Drizzle ORM** digunakan sebagai jembatan TypeScript di Gateway untuk menjaga type-safety.
 
 ---
 

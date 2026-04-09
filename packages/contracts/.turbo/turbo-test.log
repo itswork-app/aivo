@@ -3,15 +3,71 @@
 [2K[1m[[32m⠃[0m][0m Compiling...[2K[1m[[32m⠊[0m][0m Compiling...
 No files changed, compilation skipped
 
-Ran 3 tests for test/AivoArena.t.sol:AivoArenaTest
-[32m[PASS][0m testExecuteFailureSeizureAndRefund() (gas: 1273587)
-[32m[PASS][0m testMaxGenesisBuyRevert() (gas: 28858)
-[32m[PASS][0m testSummonWithGenesisBuy() (gas: 1243253)
-Suite result: [32mok[0m. [32m3[0m passed; [31m0[0m failed; [33m0[0m skipped; finished in 1.34ms (1.06ms CPU time)
+Ran 3 tests for test/AivoVault.t.sol:AivoVaultTest
+[32m[PASS][0m testProcessRevenue() (gas: 63302)
+[32m[PASS][0m testReceive() (gas: 15749)
+[32m[PASS][0m testRevertProcessRevenueZero() (gas: 14047)
+Suite result: [32mok[0m. [32m3[0m passed; [31m0[0m failed; [33m0[0m skipped; finished in 892.57µs (275.96µs CPU time)
 
-Ran 2 tests for test/Counter.t.sol:CounterTest
-[32m[PASS][0m testFuzz_SetNumber(uint256) (runs: 256, μ: 28667, ~: 29289)
-[32m[PASS][0m test_Increment() (gas: 28783)
-Suite result: [32mok[0m. [32m2[0m passed; [31m0[0m failed; [33m0[0m skipped; finished in 6.65ms (6.32ms CPU time)
+Ran 12 tests for test/MeanRule.t.sol:MeanRuleTest
+[32m[PASS][0m testInitialSettings() (gas: 28743)
+[32m[PASS][0m testOnlyOwnerCanAdjust() (gas: 24509)
+[32m[PASS][0m testSetEverythingToZero() (gas: 71816)
+[32m[PASS][0m testSetGraduationRevertExceedsFeeCap() (gas: 13950)
+[32m[PASS][0m testSetGraduationRevertExceedsIncentiveCap() (gas: 13954)
+[32m[PASS][0m testSetGraduationRevertExceedsThresholdCap() (gas: 13947)
+[32m[PASS][0m testSetGraduationRevertExceedsVMonCap() (gas: 14022)
+[32m[PASS][0m testSetGraduationSettingsSuccess() (gas: 68442)
+[32m[PASS][0m testSetSummonFeeRevertExceedsCap() (gas: 12785)
+[32m[PASS][0m testSetSummonFeeSuccess() (gas: 36490)
+[32m[PASS][0m testSetTradingFeesRevertExceedsCap() (gas: 12615)
+[32m[PASS][0m testSetTradingFeesSuccess() (gas: 58340)
+Suite result: [32mok[0m. [32m12[0m passed; [31m0[0m failed; [33m0[0m skipped; finished in 2.74ms (1.00ms CPU time)
 
-Ran 2 test suites in 10.86ms (7.99ms CPU time): [32m5[0m tests passed, [31m0[0m failed, [33m0[0m skipped (5 total tests)
+Ran 22 tests for test/CoverageHardening.t.sol:CoverageHardeningTest
+[32m[PASS][0m testBlitzFeeWithin60Seconds() (gas: 1420103)
+[32m[PASS][0m testLiquidateToken() (gas: 1434763)
+[32m[PASS][0m testProcessRevenue() (gas: 58273)
+[32m[PASS][0m testRevertBuyOnExpiredArena() (gas: 1378177)
+[32m[PASS][0m testRevertBuyZeroPayment() (gas: 17631)
+[32m[PASS][0m testRevertProcessRevenueZero() (gas: 14107)
+[32m[PASS][0m testRevertSellOnExpiredArena() (gas: 1371385)
+[32m[PASS][0m testRevertSellOnGraduatedToken() (gas: 1478382)
+[32m[PASS][0m testRevertSellTokenNotFound() (gas: 20363)
+[32m[PASS][0m testRevertSummonExceedsGenesisLimit() (gas: 54415)
+[32m[PASS][0m testRevertSummonZeroGenesis() (gas: 29882)
+[32m[PASS][0m testRevertVaultInsufficientMONForInjection() (gas: 14891)
+[32m[PASS][0m testRevertVaultInsufficientUnstake() (gas: 19508)
+[32m[PASS][0m testRevertVaultUnauthorizedDeposit() (gas: 14134)
+[32m[PASS][0m testRevertVaultZeroStake() (gas: 17286)
+[32m[PASS][0m testSellExecution() (gas: 1471718)
+[32m[PASS][0m testSlippageProtection() (gas: 1384696)
+[32m[PASS][0m testStandardFeeAfter60Seconds() (gas: 1420295)
+[32m[PASS][0m testVaultAdminInjection() (gas: 28389)
+[32m[PASS][0m testVaultAdminReaper() (gas: 15767)
+[32m[PASS][0m testVaultRewards() (gas: 238748)
+[32m[PASS][0m testVaultStakingLifecycle() (gas: 157073)
+Suite result: [32mok[0m. [32m22[0m passed; [31m0[0m failed; [33m0[0m skipped; finished in 3.40ms (5.66ms CPU time)
+
+Ran 3 tests for test/Simulation.t.sol:SimulationTest
+[32m[PASS][0m testSimulationCurve19x() (gas: 1612426)
+[32m[PASS][0m testSimulationFailurePath() (gas: 1364844)
+[32m[PASS][0m testSimulationSuccessPath() (gas: 1440878)
+Suite result: [32mok[0m. [32m3[0m passed; [31m0[0m failed; [33m0[0m skipped; finished in 9.99ms (2.67ms CPU time)
+
+Ran 3 tests for test/TokenSystem.t.sol:TokenSystemTest
+[32m[PASS][0m testAivoTokenMeters() (gas: 57693)
+[32m[PASS][0m testFactorySecurity() (gas: 16872)
+[32m[PASS][0m testSummonNewToken() (gas: 1308799)
+Suite result: [32mok[0m. [32m3[0m passed; [31m0[0m failed; [33m0[0m skipped; finished in 45.80s (843.28µs CPU time)
+
+Ran 6 tests for test/AivoArena.t.sol:AivoArenaTest
+[32m[PASS][0m testBuySellExecution() (gas: 1424524)
+[32m[PASS][0m testE2EGraduation() (gas: 2112373)
+[32m[PASS][0m testFuzzCurveIntegrity(uint256) (runs: 100001, μ: 1472446, ~: 1475764)
+[32m[PASS][0m testLiquidate7525Split() (gas: 1362791)
+[32m[PASS][0m testRevertSummonInsufficientFunds() (gas: 30101)
+[32m[PASS][0m testSummonSmoke() (gas: 1349552)
+Suite result: [32mok[0m. [32m6[0m passed; [31m0[0m failed; [33m0[0m skipped; finished in 45.80s (45.81s CPU time)
+
+Ran 6 test suites in 45.81s (91.63s CPU time): [32m49[0m tests passed, [31m0[0m failed, [33m0[0m skipped (49 total tests)

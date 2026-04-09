@@ -15,13 +15,14 @@ Aivo.sh adalah ekosistem trading *mobile-first* berkinerja tinggi yang dirancang
 Gunakan daftar ini sebagai navigasi utama untuk memahami seluruh aspek platform. Semua dokumen di bawah ini adalah "Undang-Undang" yang mengikat proses pengembangan.
 
 ### 🏛️ Core Vision
-- **[Master Blueprint V2.1](docs/MASTER_BLUEPRINT.md)**: Fondasi utama, visi, arsitektur, dan struktur monorepo.
+- **[Master Blueprint V2.5](docs/MASTER_BLUEPRINT.md)**: Versi final dengan sistem Gamifikasi ML-Style & Multi-Layer Distribution.
 
 ### 📐 Technical & Mathematics
 - **[Smart Contract Technical Spec](docs/TECH_SPEC_CONTRACTS.md)**: Arsitektur Solidity, Factory, Arena, dan Vault.
 - **[Bonding Curve Math](docs/SMART_CONTRACT_MATH.md)**: Formula Linear, Virtual Monad (Cushion), dan integrasi harga.
-- **[Indexer Deep Dive (RZUNA)](docs/INDEXER_DEEP_DIVE.md)**: Arsitektur Dual-Path untuk 10,000+ TPS.
-- **[gRPC API Specification](docs/GRPC_SPEC.md)**: Kontrak komunikasi antar-layanan.
+- **[Indexer Deep Dive (RZUNA)](docs/INDEXER_DEEP_DIVE.md)**: Arsitektur Dual-Track (Arena + Ambient) & OHLCV Aggregator.
+- **[Dual-Track Architecture](docs/DUAL_TRACK_ARCHITECTURE.md)**: Strategi integrasi jembatan likuiditas Ambient Finance.
+- **[Market Intelligence Spec](docs/MARKET_INTELLIGENCE_SPEC.md)**: Strategi monetisasi & bucket-data OHLCV.
 
 ### 🧠 AI & Intelligence (Eliza OS)
 - **[AI Agent Deep Dive](docs/AI_AGENT_DEEP_DIVE.md)**: Strategi RAG, Plugin Monad, dan framework analisis "Triple-Check".
@@ -52,10 +53,10 @@ Gunakan daftar ini sebagai navigasi utama untuk memahami seluruh aspek platform.
 ## 🏗️ Repository Structure (v2.1)
 ```text
 /aivo
-├── apps/               # Next.js Apps & gRPC Services
+├── apps/               # Next.js Apps (Drizzle ORM) & Go Indexer
 ├── packages/           # Shared logic, DB, & Proto
 ├── docs/               # The "Law" (Documentation Hub)
-├── docker-compose.yml  # Local stack
+├── docker-compose.yml  # Local stack (TimescaleDB-HA)
 └── turbo.json          # Monorepo Pipeline
 ```
 

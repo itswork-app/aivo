@@ -14,7 +14,15 @@ Kita memperlakukan kualitas kode seperti sistem hukum negara:
 
 ---
 
-## 2. Multi-Layer Testing Architecture
+## 2. The 100% Coverage Mandate
+Seluruh logika inti di **aivo.sh** wajib memiliki cakupan pengujian (test coverage) sebesar **100%**:
+- **Smart Contracts**: 100% line & statement coverage via `forge coverage`.
+- **Indexer Parser**: 100% logic coverage untuk event decoding.
+- **Fail-Fast Policy**: Hakim (CI/CD) akan menolak perubahan kode jika coverage turun walaupun hanya 0.1%. Kualitas adalah harga mati.
+
+---
+
+## 3. Multi-Layer Testing Architecture
 Kita menerapkan strategi "Safety-First" untuk memastikan kode selalu sesuai dengan blueprint.
 
 ### Layer A: Smart Contract Invariants (Foundry)

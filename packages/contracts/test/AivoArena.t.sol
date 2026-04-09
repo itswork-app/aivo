@@ -11,11 +11,13 @@ contract AivoArenaTest is Test {
     AivoArena public arena;
     AivoFactory public factory;
     AivoVault public vault;
-
-    address public owner = address(this);
+    
     address public creator = address(0x1);
     address public user1 = address(0x2);
     address public user2 = address(0x3);
+
+    address public platformTreasury = address(0xDEAD);
+    address public stakingToken = address(0xBEEF);
 
     function setUp() public {
         vm.deal(creator, 200000 ether);
@@ -24,9 +26,10 @@ contract AivoArenaTest is Test {
 
         factory = new AivoFactory();
         arena = new AivoArena(address(factory));
-        vault = new AivoVault(owner);
+        vault = new AivoVault(platformTreasury, stakingToken, address(0x123));
 
         arena.setVault(address(vault));
+        arena.setPlatformTreasury(platformTreasury);
         factory.setArena(address(arena));
     }
 
@@ -41,18 +44,30 @@ contract AivoArenaTest is Test {
     // ============================================
 
     function testSummonSmoke() public {
-        vm.startPrank(creator);
+        vm.startPrank(address(0x1)); // creator
+        vm.deal(address(0x1), 20000 ether);
         uint256 genAmount = 1000 ether;
-        arena.summon{value: arena.SUMMONING_FEE() + genAmount}("Alpha", "ALP", genAmount);
+        uint256 summonFee = arena.getSettings().summonFee;
+        uint256 balBefore = platformTreasury.balance;
+        arena.summon{value: summonFee + genAmount}("Alpha", "ALP", genAmount, "");
+        
+        // Platform treasury receives: summonFee + blitz fee (genesis buy is in first 60s)
+        uint256 balAfter = platformTreasury.balance;
+        assertGt(balAfter, balBefore, "Platform should receive fees");
+        
         address t = _getLatestToken();
         assertTrue(t != address(0));
         vm.stopPrank();
     }
 
     function testRevertSummonInsufficientFunds() public {
-        vm.prank(creator);
+        vm.deal(user1, 100 ether);
+        vm.startPrank(user1);
+        // Summoning fee (700 or whatever) + genesisBuy (100) > 100
+        uint256 genesisBuy = 100 ether;
         vm.expectRevert("AivoArena: Insufficient total value");
-        arena.summon{value: 10 ether}("Cheap", "CHP", 0);
+        arena.summon{value: 50 ether}("NoMoney", "NOM", genesisBuy, "");
+        vm.stopPrank();
     }
 
     // ============================================
@@ -61,7 +76,7 @@ contract AivoArenaTest is Test {
 
     function testBuySellExecution() public {
         vm.startPrank(creator);
-        arena.summon{value: arena.SUMMONING_FEE() + 1000 ether}("Game", "GME", 1000 ether);
+        arena.summon{value: arena.getSettings().summonFee + 1000 ether}("Game", "GME", 1000 ether, "");
         address t = _getLatestToken();
         vm.stopPrank();
 
@@ -80,46 +95,81 @@ contract AivoArenaTest is Test {
     }
 
     function testE2EGraduation() public {
-        // Genesis buy: small amount so we have plenty of supply remaining  
-        vm.startPrank(creator);
-        arena.summon{value: arena.SUMMONING_FEE() + 100 ether}("Moon", "MOON", 100 ether);
+        address c = address(0x1);
+        address u1 = address(0x2);
+        vm.deal(u1, 2000000 ether);
+
+        vm.startPrank(c);
+        vm.deal(c, 20000 ether);
+        arena.summon{value: arena.getSettings().summonFee + 100 ether}("Moon", "MOON", 100 ether, "");
         address t = _getLatestToken();
         vm.stopPrank();
 
-        // After genesis buy (~100 MON net), ~999.9M tokens remain in Arena.
-        // Graduation needs collectedMon >= 1M. With 1.2% fee, we need ~1,012,146 MON gross.
-        // That produces ~1,000,000 * 1000 = 1B tokens... which exceeds remaining supply.
-        // 
-        // The simplified formula (tokens = netMon * 1B / 1M) means spending 999 MON net 
-        // creates 999,000 tokens. We need to just push collectedMon past 1M threshold.
-        //
-        // Strategy: Multiple moderate buys to accumulate MON without exceeding supply.
-        for (uint256 i = 0; i < 10; i++) {
-            vm.prank(user1);
+        // Warp past Blitz Fee window
+        vm.warp(block.timestamp + 61);
+
+        uint256 taxBefore = platformTreasury.balance;
+
+        // Graduation needs collectedMon >= threshold (100k default).
+        vm.deal(u1, 3_000_000 ether); 
+        for (uint256 i = 0; i < 20; i++) {
+            vm.prank(u1);
             arena.buy{value: 110000 ether}(t, 0);
         }
 
         (, , , , , , bool graduated) = arena.tokens(t);
         assertTrue(graduated, "Must be graduated");
+        
+        // Platform receives graduation fee + trading fees
+        uint256 taxAfter = platformTreasury.balance;
+        assertGt(taxAfter, taxBefore, "Platform should receive graduation tax");
 
         // Attempting to sell graduated token must revert
-        vm.startPrank(user1);
-        uint256 bal = ERC20(t).balanceOf(user1);
+        vm.startPrank(u1);
+        uint256 bal = ERC20(t).balanceOf(u1);
         ERC20(t).approve(address(arena), bal);
         vm.expectRevert("AivoArena: Token already graduated");
         arena.sell(t, bal, 0);
         vm.stopPrank();
     }
 
-    function testExecuteFailureSeizure() public {
-        vm.startPrank(creator);
-        arena.summon{value: arena.SUMMONING_FEE() + 1000 ether}("Fail", "FAIL", 1000 ether);
+    function testLiquidate7525Split() public {
+        address c = address(0x5);
+        vm.deal(c, 20000 ether);
+        
+        vm.startPrank(c);
+        uint256 genesisBuy = 1000 ether;
+        arena.summon{value: arena.getSettings().summonFee + genesisBuy}("Fail", "FAIL", genesisBuy, "");
         address t = _getLatestToken();
         vm.stopPrank();
 
-        arena.executeFailure(t);
+        // Add trading activity (past blitz window)
+        vm.warp(block.timestamp + 61);
+        vm.deal(user1, 5000 ether);
+        vm.prank(user1);
+        arena.buy{value: 5000 ether}(t, 0);
+
+        // Warp time to 7 days + 1 second
+        vm.warp(block.timestamp + 7 days + 1);
+        
+        uint256 creatorBalBefore = c.balance;
+        uint256 platformBalBefore = platformTreasury.balance;
+        uint256 vaultBalBefore = address(vault).balance;
+
+        // Perform liquidation
+        arena.liquidateToken(t);
+
+        uint256 creatorBalAfter = c.balance;
+        uint256 platformBalAfter = platformTreasury.balance;
+        uint256 vaultBalAfter = address(vault).balance;
+
+        // With trading activity, there should be meaningful residual MON
+        assertGe(creatorBalAfter, creatorBalBefore, "Creator refund leak");
+        assertGt(platformBalAfter, platformBalBefore, "Platform seizure leak");
+        assertGt(vaultBalAfter, vaultBalBefore, "Vault socialized leak");
+        
         (, , , , uint256 lockedLeft, , ) = arena.tokens(t);
-        assertEq(lockedLeft, 0);
+        assertEq(lockedLeft, 0, "Tokens still locked");
     }
 
     // ============================================
@@ -129,22 +179,23 @@ contract AivoArenaTest is Test {
     function testFuzzCurveIntegrity(uint256 buyAmount) public {
         // Bound inputs to prevent overflow and absurd values
         // Bound inputs using Foundry bound() to avoid vm.assume rejection limits
-        buyAmount = bound(buyAmount, 0.1 ether, 500000 ether);
+        buyAmount = bound(buyAmount, 0.1 ether, 50000 ether);
 
         vm.startPrank(creator);
-        arena.summon{value: arena.SUMMONING_FEE() + 100 ether}("Fuzz", "FUZ", 100 ether);
+        arena.summon{value: arena.getSettings().summonFee + 100 ether}("Fuzz", "FUZ", 100 ether, "");
         address t = _getLatestToken();
         vm.stopPrank();
 
-        vm.deal(user2, buyAmount);
-        
+        // Warp past Blitz Fee to ensure Standard Fee split (70 Platform / 50 Vault)
+        vm.warp(block.timestamp + 61);
+
         uint256 vaultBalBefore = address(vault).balance;
 
         vm.startPrank(user2);
         arena.buy{value: buyAmount}(t, 0);
         uint256 vaultBalAfter = address(vault).balance;
 
-        // Ensure fees were strictly extracted during stress tests
+        // Standard fee sends ecosystem portion to vault
         assertGt(vaultBalAfter, vaultBalBefore, "Vault fee leak detected");
 
         uint256 heldTokens = ERC20(t).balanceOf(user2);

@@ -5,7 +5,7 @@
 ---
 
 ## 1. Data Philosophy
-**aivo.sh** mengadopsi arsitektur data hibrida. Kebenaran utama (*Source of Truth*) berada di Monad Blockchain, namun untuk performa terminal bergaya gaming, database **PostgreSQL (via Drizzle)** dan **Redis** bertindak sebagai *high-speed cache* dan *relational state provider*.
+**aivo.sh** mengadopsi arsitektur data hibrida. Kebenaran utama (*Source of Truth*) berada di Monad Blockchain, namun untuk performa terminal bergaya gaming, database **PostgreSQL + TimescaleDB** bertindak sebagai peranti persistensi time-series, didukung oleh **Redis** sebagai *high-speed cache*.
 
 ---
 
@@ -26,9 +26,16 @@ Tabel ini mengelola identitas dan kemajuan pemain dengan integrasi **Privy** unt
 ### B. Arena & Token Management
 Tabel untuk melacak setiap token yang lahir dan performanya.
 - **`tokens`**: `id`, `address`, `creator_id`, `name`, `symbol`, `status` (Arena/Graduated/Graveyard), `trust_score`, `total_fees`.
-- **`trades`**: `id`, `token_id`, `user_id`, `type` (Buy/Sell), `amount_monad`, `amount_token`, `fee_monad`, `tx_hash`, `timestamp`.
+- **`trades`**: `id`, `token_id`, `user_id`, `type` (Buy/Sell), `source` (ARENA/AMBIENT), `amount_monad`, `amount_token`, `fee_monad`, `tx_hash`, `timestamp`.
+- **`candles` (OHLCV)**: `token_id`, `interval` (1m/5m/1h/1d), `open`, `high`, `low`, `close`, `volume`, `timestamp`.
 
-### C. AI Agent Context (Eliza OS Persistence)
+### C. TimescaleDB Optimization
+Untuk menangani jutaan baris data trade dan candle, tabel berikut dikonversi menjadi **Hypertables**:
+- **`trades`**: Dipartisi berdasarkan kolom `timestamp`.
+- **`candles`**: Dipartisi berdasarkan kolom `timestamp`. 
+- **Unique Constraint**: Pada `candles`, constraint unik diletakkan pada `(token_id, interval, timestamp)`.
+
+### D. AI Agent Context (Eliza OS Persistence)
 - **`agent_logs`**: `id`, `agent_id`, `token_id`, `action_type`, `description`, `timestamp`.
 - **`agent_memories`**: `id`, `agent_id`, `user_id`, `context_data` (JSONB).
 
@@ -72,6 +79,7 @@ erDiagram
     USERS ||--o{ LEADERBOARDS : participates
     USERS ||--o{ TRADES : executes
     TOKENS ||--o{ TRADES : contains
+    TOKENS ||--o{ CANDLES : aggregates
     TOKENS ||--o{ AGENT_LOGS : monitored_by
     SEASON ||--o{ LEADERBOARDS : tracks
     RANKS ||--o { USERS : defines

@@ -18,18 +18,23 @@ graph TD
     Node[Monad Node] -->|gRPC Stream| Fetcher[Go Fetcher]
     Fetcher -->|Parallel Decode| Workers[Go Worker Pool]
     
+    subgraph "Dual-Track Ingestion"
+        Workers -->|Jalur A| Arena[Arena Parser]
+        Workers -->|Jalur B| Ambient[Ambient Bridge Parser]
+    end
+
     subgraph "Hot Path (Real-time)"
-        Workers -->|Pub/Sub| Redis[(Redis)]
+        Arena -->|Pub/Sub| Redis[(Redis)]
+        Ambient -->|Pub/Sub| Redis
         Redis -->|WS Stream| Gateway[Elysia Hub]
         Gateway -->|One-Click| UI[Mobile Terminal]
     end
     
-    subgraph "Cold Path (Persistence & Aggregation)"
-        Workers -->|Message Queue| Stream[Redis Stream]
-        Stream -->|Batch Handler| Persistor[Go Bulk Persistor]
-        Persistor -->|Bulk Insert| DB[(Postgres Raw Trades)]
-        DB -->|Continuous Aggregates| OHLCV[(Postgres Candles)]
-        OHLCV -->|REST/gRPC| UI[Mobile Chart]
+    subgraph "Cold Path (TimescaleDB Persistence)"
+        Arena -->|GORM Bulk| DB[(PostgreSQL Trades)]
+        Ambient -->|GORM Bulk| DB
+        DB -->|Hypertable Hook| Candles[(PostgreSQL Candles)]
+        Candles -->|Redis Hot-Cache| UI[Mobile Chart]
     end
 ```
 
@@ -43,7 +48,7 @@ graph TD
 ### B. Bulk Persistency Strategy
 - **Interval**: 500ms.
 - **Threshold**: 200 Trades.
-- **Method**: Menggunakan `COPY` command atau `INSERT ... ON CONFLICT` bulk via **Drizzle ORM** untuk optimasi penulisan.
+- **Method**: Menggunakan `INSERT ... ON CONFLICT` bulk via **GORM (Go)** untuk optimasi penulisan ke TimescaleDB.
 
 ### C. Stateless Scalability
 - Service Indexer dirancang **Stateless**. Jika volume transaksi Monad melonjak, kita bisa me-spin up lebih banyak instance **Indexer Worker** untuk melakukan decoding event secara paralel.
@@ -75,10 +80,10 @@ Go Fetcher meng-ekstrak log dari node Monad dan mengubahnya menjadi format `inte
 
 | Event Type | Logic Trigger | Key Data Fields |
 | :--- | :--- | :--- |
-| **`TOKEN_SUMMONED`** | Saat `AivoFactory` deploy token baru. | `address, creator, metadata_cid, timestamp` |
-| **`SWAP_EX`** | Setiap kali terjadi Buy/Sell di Arena. | `user, is_buy, mon_amount, token_amount, price` |
-| **`CURVE_SYNC`** | Status bonding curve saat ini. | `total_collateral, remaining_supply, progress_pct` |
-| **`GRADUATION_START`**| Saat target 1M MON tercapai. | `token_address, ambient_pool_id, sqrt_price_init` |
+| **`TOKEN_SUMMONED`** | Saat `AivoArena` meluncurkan token baru. | `address, creator, metadata, timestamp` |
+| **`TRADE`** | Buy/Sell di Arena (Jalur A). | `token, user, is_buy, mon_amount, token_amount, timestamp` |
+| **`AMBIENT_SWAP`** | Swap di Ambient Bridge (Jalur B). | `pool, user, is_buy, mon_amount, token_amount, timestamp` |
+| **`GRADUATION`** | Saat target 1M MON tercapai. | `token_address, status` |
 
 ---
 

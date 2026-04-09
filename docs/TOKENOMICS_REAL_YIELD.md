@@ -36,11 +36,8 @@ Setiap MON yang masuk ke platform melalui Trading Fee atau Graveyard dialokasika
 ### B. Graveyard Extraction (The Sovereign Loop)
 - **20% Platform Management Fee (Revenue)**.
 - **80% Ecosystem $AIVO Reward Pool**: Dana dari Graveyard (MON) dan hasil penyitaan kedaulatan (50% dari Locked Creator tokens pada proyek gagal) digunakan untuk membeli $AIVO di market dan dibagikan dengan proporsi:
-    - **25% The Warriors** (Volume Weighted).
-    - **25% The Strategists** (PnL Weighted).
-    - **20% The Support** ($AIVO Stakers).
-    - **20% The Summoners** (Creator Success Score).
-    - **10% The Floor Guard** (Auto-LP & Platform Growth).
+    - **90% Community Reward Pool**: Processed via 4 Pillars (25/25/25/25).
+    - **10% Floor Guard Pool**: Split **50% Buyback / 50% LP Injection** (The "Sovereign Floor").
 
 ### C. Post-Graduation Revenue (The Managed LP)
 Ketika token sudah lulus dan berada di DEX luar:
@@ -50,25 +47,41 @@ Ketika token sudah lulus dan berada di DEX luar:
     - **0.2% Ecosystem Reward Pool** (25/25/20/20/10).
 - **LP Reward Management**:
     - **20% Platform Management Fee** dari seluruh trading fee yang dihasilkan LP di DEX luar.
-    - 80% dibagikan ke $AIVO Stakers sebagai *Real Yield*.
+    - **80% Ecosystem Reward Pool**: Dibagikan sesuai model **25/25/20/20/10** (Warrior, Strategist, Support, Summoner, Floor Guard).
 
 ---
 
 ## 4. The Staking Engine (Real Yield)
 
-Pemegang $AIVO yang melakukan staking tidak mendapatkan "token baru" (Inflasi), melainkan mendapatkan **MONAD murni**.
+Pemegang $AIVO yang melakukan staking tidak mendapatkan "token baru" (Inflasi), melainkan mendapatkan **hadiah $AIVO yang dibeli balik (Buyback) oleh platform dari pasar menggunakan MONAD murni**.
 
-- **Calculation**: Reward User = `(Total MON Divident) * (User Staked Amount / Total Staked)`.
-- **Claim Frequency**: Real-time accrual, dapat diklaim kapan saja (Claimable MON).
+- **Mechanism**: Platform Revenue (MON) -> Market Buyback -> $AIVO Reward Distribution.
+- **The Flywheel**: Semakin tinggi volume perdagangan, semakin besar tekanan beli (*buying pressure*) terhadap $AIVO di market.
+- **Claim Frequency**: Real-time accrual, dapat diklaim dalam bentuk $AIVO.
 
-### 5. Ranked & Airdrop Distribution (The 25/25/20/20/10 Model)
-Seluruh hadiah (Graveyard & Fees) dan Airdrop dibagikan eksklusif dalam bentuk **$AIVO** berdasarkan lima pilar kontribusi:
+### 6. The Sovereign Distribution Model (V2.5)
+**Arus Dana Masuk**: Trading Fees (Arena), Graveyard (Liquidations), and LP Fees (Ambient).
+Dana Ekosistem diproses melalui **Three-Layer Choice Engine** di Vault:
 
-1. **The Warriors (25%)**: Hadiah bagi penggerak likuiditas (Volume).
-2. **The Strategists (25%)**: Hadiah bagi otak di balik profit (PnL).
-3. **The Support (20%)**: Hadiah bagi penjaga stabilitas ($AIVO Stakers).
-4. **The Summoners (20%)**: Hadiah bagi arsitek ekosistem (Creators).
-5. **The Floor Guard (10%)**: Pertumbuhan protokol & dukungan likuiditas otomatis.
+1. **Layer 1: Source (Arena)**: Platform Fee **70 BPS** (Untouchable).
+2. **Layer 2: Primary (Vault)**: 90% Reward Pool / 10% Floor Guard Pool.
+3. **Layer 3: Pillars**:
+    - **The Warriors (25%)**: Personal Level progres (Volume).
+    - **The Strategists (25%)**: Competitive **Ranked** Arena (PnL).
+    - **The Support (25%)**: Staking-based weight.
+    - **The Summoners (25%)**: Creator Trust Score weight.
+    - **The Floor Guard**: 50% Buyback / 50% LP.
+
+### 5.1 Level vs Reward Multiplier
+Your level determines your share in the Warrior, Support, and Summoner pools:
+
+| Level Tier | Name | Reward Multiplier |
+| :--- | :--- | :--- |
+| **1 - 9** | Peasant | 0x (No Reward) |
+| **10 - 29** | Merchant | 1x |
+| **30 - 59** | Warrior/Knight | 3x |
+| **60 - 89** | Sovereign | 10x |
+| **90 - 100** | God-Mode | 25x |
 
 ---
 
@@ -104,11 +117,12 @@ graph LR
     TokenDeath[Token Fails] -->|Graveyard Monad| Vault
     Vault -->|20% Platform Fee| Platform[Platform Revenue]
     Vault -->|80% Ecosystem Pool| EcosystemPool[Ecosystem Reward Pool]
-    EcosystemPool -->|Distribusi 25/25/20/20/10| AivoRewards[$AIVO Payouts]
+    EcosystemPool -->|Buy-back $AIVO from Market| AivoRewards[$AIVO Payouts]
     
-    AivoRewards -->|Feeds| Stakers[$AIVO Stakers]
-    AivoRewards -->|Stabilizes| Price[$AIVO Price Floor]
+    AivoRewards -->|Recirculation| Stakers[$AIVO Stakers]
+    AivoRewards -->|Massive Buying Pressure| Price[$AIVO Price Floor]
     AivoRewards -->|Rewards| Traders[Top Traders]
+    AivoRewards -->|Rewards| Creators[Top Creators]
     Platform -->|Profit| Founder[The House/Owner]
     BuyBack -->|Seeds Future DEX| Vault
 ```

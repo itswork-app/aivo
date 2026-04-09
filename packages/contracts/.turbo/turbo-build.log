@@ -1,12 +1,50 @@
 
 [0m[2m[35m$[0m [2m[1mforge build[0m
 [2K[1m[[32m⠃[0m][0m Compiling...[2K[1m[[32m⠊[0m][0m Compiling...
-No files changed, compilation skipped
+[2K[1m[[32m⠒[0m][0m Compiling 7 files with Solc 0.8.33[2K[1m[[32m⠢[0m][0m Compiling 7 files with Solc 0.8.33[2K[1m[[32m⠆[0m][0m Compiling 7 files with Solc 0.8.33[2K[1m[[32m⠰[0m][0m Compiling 7 files with Solc 0.8.33[2K[1m[[32m⠔[0m][0m Compiling 7 files with Solc 0.8.33[2K[1m[[32m⠒[0m][0m Compiling 7 files with Solc 0.8.33[2K[1m[[32m⠑[0m][0m Compiling 7 files with Solc 0.8.33[2K[1m[[32m⠘[0m][0m Compiling 7 files with Solc 0.8.33[2K[1m[[32m⠃[0m][0m Compiling 7 files with Solc 0.8.33[2K[1m[[32m⠊[0m][0m Compiling 7 files with Solc 0.8.33[2K[1m[[32m⠒[0m][0m Compiling 7 files with Solc 0.8.33[2K[1m[[32m⠢[0m][0m Compiling 7 files with Solc 0.8.33[2K[1m[[32m⠆[0m][0m Compiling 7 files with Solc 0.8.33[2K[1m[[32m⠰[0m][0m Compiling 7 files with Solc 0.8.33[2K[1m[[32m⠔[0m][0m Compiling 7 files with Solc 0.8.33
+[2K[1m[[32m⠒[0m][0m Solc 0.8.33 finished in 1.40s[2K[1m[[32m⠑[0m][0m Solc 0.8.33 finished in 1.40s
+Compiler run [33msuccessful with warnings[0m:
+[1;33mWarning (5667)[0m[1;37m: Unused function parameter. Remove or comment out the variable name to silence this warning.[0m
+   [34m-->[0m test/Simulation.t.sol:145:26:
+[34m    |[0m
+[34m145 |[0m     function _getPriceAt([33maddress t[0m, uint256 s) internal view returns (uint256) {
+[34m    |[0m                          [1;33m^^^^^^^^^[0m
+
+[1;33mWarning (2018)[0m[1;37m: Function state mutability can be restricted to view[0m
+  [34m-->[0m test/MeanRule.t.sol:25:5:
+[34m   |[0m
+[34m25 |[0m     [33mfunction testInitialSettings() public {[0m
+[34m   |[0m     [1;33m^ (Relevant source part starts here and spans across multiple lines).[0m
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0msrc/AivoPlatformToken.sol:4:8
+  [1m[94m|[0m
+[1m[94m4[0m [1m[94m|[0m import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
 [1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
  [1m[94m--> [0msrc/AivoToken.sol:4:8
   [1m[94m|[0m
 [1m[94m4[0m [1m[94m|[0m import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
   [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/Simulation.t.sol:4:8
+  [1m[94m|[0m
+[1m[94m4[0m [1m[94m|[0m import "forge-std/Test.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/Simulation.t.sol:5:8
+  [1m[94m|[0m
+[1m[94m5[0m [1m[94m|[0m import "forge-std/console.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^[0m
   [1m[94m|[0m
   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
 
@@ -19,10 +57,26 @@ No files changed, compilation skipped
   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
 
 [1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
- [1m[94m--> [0msrc/AivoFactory.sol:4:8
+ [1m[94m--> [0msrc/AivoPlatformToken.sol:5:8
   [1m[94m|[0m
-[1m[94m4[0m [1m[94m|[0m import "@openzeppelin/contracts/access/Ownable.sol";
+[1m[94m5[0m [1m[94m|[0m import "@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0msrc/AivoPlatformToken.sol:6:8
+  [1m[94m|[0m
+[1m[94m6[0m [1m[94m|[0m import "@openzeppelin/contracts/access/Ownable.sol";
   [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/Simulation.t.sol:6:8
+  [1m[94m|[0m
+[1m[94m6[0m [1m[94m|[0m import "../src/AivoArena.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^[0m
   [1m[94m|[0m
   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
 
@@ -34,6 +88,70 @@ No files changed, compilation skipped
   [1m[94m|[0m
   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
 
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/MeanRule.t.sol:4:8
+  [1m[94m|[0m
+[1m[94m4[0m [1m[94m|[0m import "forge-std/Test.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/MeanRule.t.sol:5:8
+  [1m[94m|[0m
+[1m[94m5[0m [1m[94m|[0m import "../src/AivoArena.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[mixed-case-variable][0m[1m: mutable variables should use mixedCase[0m
+  [1m[94m--> [0msrc/AivoArena.sol:42:20
+   [1m[94m|[0m
+[1m[94m42[0m [1m[94m|[0m     uint256 public MAX_GENESIS_BUY = 1000 ether; // Default limit, can be adjusted by owner
+   [1m[94m|[0m                    [1m[92m^^^^^^^^^^^^^^^[0m [1m[92mhelp: consider using: `maxGenesisBuy`[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable\https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable]8;;\
+
+[1m[92mnote[mixed-case-variable][0m[1m: mutable variables should use mixedCase[0m
+  [1m[94m--> [0msrc/AivoArena.sol:70:99
+   [1m[94m|[0m
+[1m[94m70[0m [1m[94m|[0m     event TokenSummoned(address indexed token, address indexed creator, uint256 timestamp, string metadataCID);
+   [1m[94m|[0m                                                                                                   [1m[92m^^^^^^^^^^^[0m [1m[92mhelp: consider using: `metadataCid`[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable\https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/AivoArena.t.sol:5:8
+  [1m[94m|[0m
+[1m[94m5[0m [1m[94m|[0m import "../src/AivoArena.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/CoverageHardening.t.sol:4:8
+  [1m[94m|[0m
+[1m[94m4[0m [1m[94m|[0m import "forge-std/Test.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/Simulation.t.sol:7:8
+  [1m[94m|[0m
+[1m[94m7[0m [1m[94m|[0m import "../src/AivoFactory.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/Simulation.t.sol:8:8
+  [1m[94m|[0m
+[1m[94m8[0m [1m[94m|[0m import "../src/AivoToken.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
 [1m[92mnote[screaming-snake-case-immutable][0m[1m: immutables should use SCREAMING_SNAKE_CASE[0m
   [1m[94m--> [0msrc/AivoToken.sol:13:30
    [1m[94m|[0m
@@ -41,6 +159,78 @@ No files changed, compilation skipped
    [1m[94m|[0m                              [1m[92m^^^^^^^[0m [1m[92mhelp: consider using: `FACTORY`[0m
    [1m[94m|[0m
    [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable\https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/AivoArena.t.sol:6:8
+  [1m[94m|[0m
+[1m[94m6[0m [1m[94m|[0m import "../src/AivoFactory.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/CoverageHardening.t.sol:5:8
+  [1m[94m|[0m
+[1m[94m5[0m [1m[94m|[0m import "../src/AivoArena.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/CoverageHardening.t.sol:6:8
+  [1m[94m|[0m
+[1m[94m6[0m [1m[94m|[0m import "../src/AivoFactory.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/CoverageHardening.t.sol:7:8
+  [1m[94m|[0m
+[1m[94m7[0m [1m[94m|[0m import "../src/AivoToken.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/CoverageHardening.t.sol:8:8
+  [1m[94m|[0m
+[1m[94m8[0m [1m[94m|[0m import "../src/AivoVault.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/CoverageHardening.t.sol:9:8
+  [1m[94m|[0m
+[1m[94m9[0m [1m[94m|[0m import "../src/AivoPlatformToken.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[mixed-case-variable][0m[1m: mutable variables should use mixedCase[0m
+   [1m[94m--> [0msrc/AivoArena.sol:103:103
+    [1m[94m|[0m
+[1m[94m103[0m [1m[94m|[0m [1m[94m...[0muint256 genesisBuyAmount, string memory metadataCID) external payable nonReentrant {
+    [1m[94m|[0m                                            [1m[92m^^^^^^^^^^^[0m [1m[92mhelp: consider using: `metadataCid`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable\https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/AivoArena.t.sol:7:8
+  [1m[94m|[0m
+[1m[94m7[0m [1m[94m|[0m import "../src/AivoVault.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/MeanRule.t.sol:6:8
+  [1m[94m|[0m
+[1m[94m6[0m [1m[94m|[0m import "../src/AivoFactory.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
 
 [1m[92mnote[screaming-snake-case-immutable][0m[1m: immutables should use SCREAMING_SNAKE_CASE[0m
   [1m[94m--> [0msrc/AivoToken.sol:14:30
@@ -50,11 +240,131 @@ No files changed, compilation skipped
    [1m[94m|[0m
    [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable\https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable]8;;\
 
+[1m[92mnote[mixed-case-variable][0m[1m: mutable variables should use mixedCase[0m
+  [1m[94m--> [0msrc/AivoToken.sol:15:19
+   [1m[94m|[0m
+[1m[94m15[0m [1m[94m|[0m     string public metadataCID;
+   [1m[94m|[0m                   [1m[92m^^^^^^^^^^^[0m [1m[92mhelp: consider using: `metadataCid`[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable\https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable]8;;\
+
+[1m[92mnote[mixed-case-variable][0m[1m: mutable variables should use mixedCase[0m
+  [1m[94m--> [0msrc/AivoToken.sol:23:23
+   [1m[94m|[0m
+[1m[94m23[0m [1m[94m|[0m         string memory _metadataCID
+   [1m[94m|[0m                       [1m[92m^^^^^^^^^^^^[0m [1m[92mhelp: consider using: `_metadataCid`[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable\https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable]8;;\
+
 [1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
- [1m[94m--> [0mtest/AivoArena.t.sol:5:8
+ [1m[94m--> [0msrc/AivoVault.sol:4:8
   [1m[94m|[0m
-[1m[94m5[0m [1m[94m|[0m import "../src/AivoArena.sol";
+[1m[94m4[0m [1m[94m|[0m import "@openzeppelin/contracts/access/Ownable.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/AivoArena.t.sol:8:8
+  [1m[94m|[0m
+[1m[94m8[0m [1m[94m|[0m import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+  [1m[94m--> [0mtest/CoverageHardening.t.sol:10:8
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m import "../src/interfaces/ICrocSwapDex.sol";
+   [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unused-import][0m[1m: unused imports should be removed[0m
+ [1m[94m--> [0msrc/AivoArena.sol:9:9
+  [1m[94m|[0m
+[1m[94m9[0m [1m[94m|[0m import {AivoToken} from "./AivoToken.sol";
+  [1m[94m|[0m         [1m[92m^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unused-import\https://book.getfoundry.sh/reference/forge/forge-lint#unused-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mscript/ArenaDeploy.s.sol:4:8
+  [1m[94m|[0m
+[1m[94m4[0m [1m[94m|[0m import "forge-std/Script.sol";
   [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[33mwarning[erc20-unchecked-transfer][0m[1m: ERC20 'transfer' and 'transferFrom' calls should check the return value[0m
+   [1m[94m--> [0mtest/CoverageHardening.t.sol:196:9
+    [1m[94m|[0m
+[1m[94m196[0m [1m[94m|[0m         aivo.transfer(user, amount);
+    [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer\https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/AivoVault.t.sol:4:8
+  [1m[94m|[0m
+[1m[94m4[0m [1m[94m|[0m import "forge-std/Test.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/AivoVault.t.sol:5:8
+  [1m[94m|[0m
+[1m[94m5[0m [1m[94m|[0m import "../src/AivoVault.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0msrc/AivoVault.sol:5:8
+  [1m[94m|[0m
+[1m[94m5[0m [1m[94m|[0m import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[33mwarning[erc20-unchecked-transfer][0m[1m: ERC20 'transfer' and 'transferFrom' calls should check the return value[0m
+   [1m[94m--> [0mtest/CoverageHardening.t.sol:215:9
+    [1m[94m|[0m
+[1m[94m215[0m [1m[94m|[0m         aivo.transfer(user, amount);
+    [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer\https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer]8;;\
+
+[1m[33mwarning[erc20-unchecked-transfer][0m[1m: ERC20 'transfer' and 'transferFrom' calls should check the return value[0m
+   [1m[94m--> [0mtest/CoverageHardening.t.sol:216:9
+    [1m[94m|[0m
+[1m[94m216[0m [1m[94m|[0m         aivo.transfer(address(vault), 200e18); // Preload vault for reward payouts
+    [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer\https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/Simulation.t.sol:9:8
+  [1m[94m|[0m
+[1m[94m9[0m [1m[94m|[0m import "../src/AivoVault.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0msrc/AivoVault.sol:6:8
+  [1m[94m|[0m
+[1m[94m6[0m [1m[94m|[0m import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0msrc/AivoFactory.sol:4:8
+  [1m[94m|[0m
+[1m[94m4[0m [1m[94m|[0m import "@openzeppelin/contracts/access/Ownable.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
   [1m[94m|[0m
   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
 
@@ -67,15 +377,39 @@ No files changed, compilation skipped
   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
 
 [1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
- [1m[94m--> [0msrc/AivoVault.sol:4:8
+  [1m[94m--> [0mtest/Simulation.t.sol:10:8
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m import "../src/AivoPlatformToken.sol";
+   [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+  [1m[94m--> [0mtest/Simulation.t.sol:11:8
+   [1m[94m|[0m
+[1m[94m11[0m [1m[94m|[0m import "../src/interfaces/ICrocSwapDex.sol";
+   [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[33mwarning[erc20-unchecked-transfer][0m[1m: ERC20 'transfer' and 'transferFrom' calls should check the return value[0m
+   [1m[94m--> [0mtest/CoverageHardening.t.sol:225:9
+    [1m[94m|[0m
+[1m[94m225[0m [1m[94m|[0m         aivo.transfer(treasury, rewards);
+    [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer\https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mscript/ArenaDeploy.s.sol:5:8
   [1m[94m|[0m
-[1m[94m4[0m [1m[94m|[0m import "@openzeppelin/contracts/access/Ownable.sol";
-  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[1m[94m5[0m [1m[94m|[0m import "../src/AivoArena.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^[0m
   [1m[94m|[0m
   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
 
 [1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
- [1m[94m--> [0mtest/AivoArena.t.sol:6:8
+ [1m[94m--> [0mscript/ArenaDeploy.s.sol:6:8
   [1m[94m|[0m
 [1m[94m6[0m [1m[94m|[0m import "../src/AivoFactory.sol";
   [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^[0m
@@ -83,114 +417,90 @@ No files changed, compilation skipped
   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
 
 [1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
- [1m[94m--> [0mtest/AivoArena.t.sol:7:8
+ [1m[94m--> [0msrc/AivoVault.sol:7:8
+  [1m[94m|[0m
+[1m[94m7[0m [1m[94m|[0m import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0msrc/AivoVault.sol:8:8
+  [1m[94m|[0m
+[1m[94m8[0m [1m[94m|[0m import "./interfaces/ICrocSwapDex.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/TokenSystem.t.sol:4:8
+  [1m[94m|[0m
+[1m[94m4[0m [1m[94m|[0m import "forge-std/Test.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/TokenSystem.t.sol:5:8
+  [1m[94m|[0m
+[1m[94m5[0m [1m[94m|[0m import "../src/AivoPlatformToken.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/TokenSystem.t.sol:6:8
+  [1m[94m|[0m
+[1m[94m6[0m [1m[94m|[0m import "../src/AivoArena.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/TokenSystem.t.sol:7:8
+  [1m[94m|[0m
+[1m[94m7[0m [1m[94m|[0m import "../src/AivoFactory.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/TokenSystem.t.sol:8:8
+  [1m[94m|[0m
+[1m[94m8[0m [1m[94m|[0m import "../src/AivoToken.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mscript/ArenaDeploy.s.sol:7:8
   [1m[94m|[0m
 [1m[94m7[0m [1m[94m|[0m import "../src/AivoVault.sol";
   [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^[0m
   [1m[94m|[0m
   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
 
-[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
- [1m[94m--> [0msrc/AivoArena.sol:4:8
-  [1m[94m|[0m
-[1m[94m4[0m [1m[94m|[0m import "@openzeppelin/contracts/access/Ownable.sol";
-  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
-  [1m[94m|[0m
-  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
-
-[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
- [1m[94m--> [0msrc/AivoArena.sol:5:8
-  [1m[94m|[0m
-[1m[94m5[0m [1m[94m|[0m import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
-  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
-  [1m[94m|[0m
-  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
-
-[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
- [1m[94m--> [0msrc/AivoVault.sol:5:8
-  [1m[94m|[0m
-[1m[94m5[0m [1m[94m|[0m import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
-  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
-  [1m[94m|[0m
-  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
-
-[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
- [1m[94m--> [0msrc/AivoArena.sol:6:8
-  [1m[94m|[0m
-[1m[94m6[0m [1m[94m|[0m import "./AivoFactory.sol";
-  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^[0m
-  [1m[94m|[0m
-  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
-
-[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
- [1m[94m--> [0msrc/AivoArena.sol:7:8
-  [1m[94m|[0m
-[1m[94m7[0m [1m[94m|[0m import "./AivoToken.sol";
-  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^[0m
-  [1m[94m|[0m
-  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
-
-[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
- [1m[94m--> [0mtest/AivoArena.t.sol:8:8
-  [1m[94m|[0m
-[1m[94m8[0m [1m[94m|[0m import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
-  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
-  [1m[94m|[0m
-  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
-
-[1m[92mnote[screaming-snake-case-immutable][0m[1m: immutables should use SCREAMING_SNAKE_CASE[0m
-  [1m[94m--> [0msrc/AivoArena.sol:32:34
+[1m[33mwarning[erc20-unchecked-transfer][0m[1m: ERC20 'transfer' and 'transferFrom' calls should check the return value[0m
+  [1m[94m--> [0mtest/TokenSystem.t.sol:38:9
    [1m[94m|[0m
-[1m[94m32[0m [1m[94m|[0m     AivoFactory public immutable factory;
-   [1m[94m|[0m                                  [1m[92m^^^^^^^[0m [1m[92mhelp: consider using: `FACTORY`[0m
+[1m[94m38[0m [1m[94m|[0m         aivoToken.transfer(user, 1000e18);
+   [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
    [1m[94m|[0m
-   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable\https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable]8;;\
+   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer\https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer]8;;\
 
-[1m[33mwarning[erc20-unchecked-transfer][0m[1m: ERC20 'transfer' and 'transferFrom' calls should check the return value[0m
-   [1m[94m--> [0msrc/AivoArena.sol:105:13
-    [1m[94m|[0m
-[1m[94m105[0m [1m[94m|[0m             ERC20(tokenAddr).transfer(msg.sender, liquid);
-    [1m[94m|[0m             [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer\https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer]8;;\
+[1m[92mnote[mixed-case-variable][0m[1m: mutable variables should use mixedCase[0m
+  [1m[94m--> [0msrc/AivoFactory.sol:16:107
+   [1m[94m|[0m
+[1m[94m16[0m [1m[94m|[0m     event TokenCreated(address indexed token, address indexed creator, string name, string symbol, string metadataCID);
+   [1m[94m|[0m                                                                                                           [1m[92m^^^^^^^^^^^[0m [1m[92mhelp: consider using: `metadataCid`[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable\https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable]8;;\
 
-[1m[33mwarning[erc20-unchecked-transfer][0m[1m: ERC20 'transfer' and 'transferFrom' calls should check the return value[0m
-   [1m[94m--> [0msrc/AivoArena.sol:131:9
-    [1m[94m|[0m
-[1m[94m131[0m [1m[94m|[0m         ERC20(tokenAddr).transfer(recipient, tokenAmount);
-    [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer\https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer]8;;\
-
-[1m[33mwarning[erc20-unchecked-transfer][0m[1m: ERC20 'transfer' and 'transferFrom' calls should check the return value[0m
-   [1m[94m--> [0msrc/AivoArena.sol:164:9
-    [1m[94m|[0m
-[1m[94m164[0m [1m[94m|[0m         ERC20(tokenAddr).transferFrom(msg.sender, address(this), tokenAmount);
-    [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer\https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer]8;;\
-
-[1m[33mwarning[erc20-unchecked-transfer][0m[1m: ERC20 'transfer' and 'transferFrom' calls should check the return value[0m
-   [1m[94m--> [0msrc/AivoArena.sol:201:13
-    [1m[94m|[0m
-[1m[94m201[0m [1m[94m|[0m             ERC20(tokenAddr).transfer(token.creator, locked);
-    [1m[94m|[0m             [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer\https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer]8;;\
-
-[1m[33mwarning[erc20-unchecked-transfer][0m[1m: ERC20 'transfer' and 'transferFrom' calls should check the return value[0m
-   [1m[94m--> [0msrc/AivoArena.sol:226:13
-    [1m[94m|[0m
-[1m[94m226[0m [1m[94m|[0m             ERC20(tokenAddr).transfer(token.creator, refund);
-    [1m[94m|[0m             [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer\https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer]8;;\
-
-[1m[33mwarning[erc20-unchecked-transfer][0m[1m: ERC20 'transfer' and 'transferFrom' calls should check the return value[0m
-   [1m[94m--> [0msrc/AivoArena.sol:230:17
-    [1m[94m|[0m
-[1m[94m230[0m [1m[94m|[0m                 ERC20(tokenAddr).transfer(vault, seizure);
-    [1m[94m|[0m                 [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer\https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer]8;;\
+[1m[92mnote[mixed-case-variable][0m[1m: mutable variables should use mixedCase[0m
+  [1m[94m--> [0msrc/AivoFactory.sol:32:23
+   [1m[94m|[0m
+[1m[94m32[0m [1m[94m|[0m         string memory metadataCID
+   [1m[94m|[0m                       [1m[92m^^^^^^^^^^^[0m [1m[92mhelp: consider using: `metadataCid`[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable\https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable]8;;\
 

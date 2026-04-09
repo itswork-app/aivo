@@ -9,32 +9,98 @@ import (
 	"syscall"
 
 	"github.com/aivo/indexer/internal/listener"
+	"github.com/aivo/indexer/internal/parser"
 	"github.com/aivo/indexer/internal/store"
+	"github.com/ethereum/go-ethereum/ethclient"
+	"github.com/joho/godotenv"
 )
 
 func main() {
 	fmt.Println("🚀 Aivo Indexer (RZUNA Engine) starting...")
 
-	// 1. Initialise Configuration (Using placeholders for MVP)
-	// In production, these would come from environment variables
-	dsn := "host=localhost user=aivouser password=aivopass dbname=aivodb port=5432 sslmode=disable"
-	rpcURL := "wss://monad-testnet.g.alchemy.com/v2/your-api-key" // Example RPC
-	arenaAddress := "0x0000000000000000000000000000000000000000" // deployed address
+	// 1. Load configuration from .env
+	err := godotenv.Load("../../.env")
+	if err != nil {
+		fmt.Println("ℹ️  Note: .env file not found, using system environment variables")
+	}
 
-	// 2. Connect to Storage
+	dsn := os.Getenv("DATABASE_URL")
+	if dsn == "" {
+		dsn = "host=localhost user=aivo_user password=aivo_password dbname=aivo_db port=5432 sslmode=disable"
+	}
+	
+	redisAddr := os.Getenv("REDIS_URL")
+	if redisAddr == "" {
+		redisAddr = "localhost:6379"
+	}
+
+	rpcURL := os.Getenv("MONAD_RPC_URL")
+	if rpcURL == "" {
+		rpcURL = "https://monad-testnet.core.chainstack.com/8b8cfbbe0bb57d05c24163a0edc1bc6d"
+	}
+
+	wssURL := os.Getenv("MONAD_WSS_URL")
+	if wssURL == "" {
+		wssURL = "wss://monad-testnet.core.chainstack.com/8b8cfbbe0bb57d05c24163a0edc1bc6d"
+	}
+
+	arenaAddress := os.Getenv("ARENA_ADDRESS")
+	if arenaAddress == "" {
+		arenaAddress = "0x0000000000000000000000000000000000000000"
+	}
+
+	vaultAddress := os.Getenv("VAULT_ADDRESS")
+	if vaultAddress == "" {
+		vaultAddress = "0x0000000000000000000000000000000000000000"
+	}
+
+	startBlockStr := os.Getenv("INDEXER_START_BLOCK")
+	var startBlock uint64
+	if startBlockStr != "" {
+		fmt.Sscanf(startBlockStr, "%d", &startBlock)
+	}
+
+	// 2. Connect to Persistence (Postgres)
 	s, err := store.NewPostgresStore(dsn)
 	if err != nil {
-		log.Printf("⚠️ Starting in development mode: Database connection deferred")
-		// For MVP, we allow starting without DB for dry-run testing
+		log.Fatalf("❌ Failed to connect to Postgres: %v", err)
 	}
 
-	// 3. Initialize Listener with 2-block confirmation (The Sovereign Standard)
-	l, err := listener.NewBlockListener(rpcURL, 2)
+	// 3. Connect to Cache (Redis)
+	rs, err := store.NewRedisStore(redisAddr, "", 0)
 	if err != nil {
-		log.Printf("⚠️ Starting in development mode: RPC connection deferred")
+		log.Fatalf("❌ Failed to connect to Redis: %v", err)
 	}
 
-	// 4. Setup graceful shutdown
+	// 4. Initialize RPC Client (Auto-Fallback: WSS → HTTP)
+	client, err := ethclient.Dial(wssURL)
+	if err != nil {
+		log.Printf("⚠️  WebSocket RPC unavailable: %v. Falling back to HTTP...", err)
+		client, err = ethclient.Dial(rpcURL)
+		if err != nil {
+			log.Fatalf("❌ Failed to connect to any RPC: %v", err)
+		}
+	}
+
+	pArena, err := parser.NewArenaParser(client, arenaAddress, s, rs)
+	if err != nil {
+		log.Fatalf("❌ Failed to initialize ArenaParser: %v", err)
+	}
+
+	pVault, err := parser.NewVaultParser(vaultAddress, s)
+	if err != nil {
+		log.Fatalf("❌ Failed to initialize VaultParser: %v", err)
+	}
+
+	parsers := []parser.ContractParser{pArena, pVault}
+
+	// 5. Initialize Listener (The Sovereign Standard)
+	l, err := listener.NewBlockListener(client, rpcURL, 2, rs, s, parsers, startBlock)
+	if err != nil {
+		log.Fatalf("❌ Failed to initialize BlockListener: %v", err)
+	}
+
+	// 6. Setup graceful shutdown
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
@@ -47,15 +113,6 @@ func main() {
 		cancel()
 	}()
 
-	fmt.Println("📡 RZUNA is now monitoring the Monad Frontier.")
-	
-	// Start the listener loop (In development, we wrap with a retry)
-	if l != nil {
-		l.Start(ctx)
-	} else {
-		fmt.Println("⏸️ RZUNA is idling (Waiting for RPC infrastructure)")
-		<-ctx.Done()
-	}
-
-	_ = s // Avoid unused variable error
+	// Start the listener loop
+	l.Start(ctx)
 }

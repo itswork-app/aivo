@@ -74,6 +74,7 @@ export const TradeSchema = z.object({
   tokenId: z.string().uuid(),
   userId: z.string().uuid(),
   type: TradeTypeSchema,
+  source: z.enum(["ARENA", "AMBIENT"]),
   amountMonad: z.string(), // BigInt
   amountToken: z.string(), // BigInt
   feePaid: z.string(),    // BigInt
@@ -246,6 +247,16 @@ export const SeasonParticipantSchema = z.object({
   winStreak: z.number().int().default(0),
   netPnlMonad: z.string(), // BigInt
   wrsScore: z.number().describe("Weighted Reward Score for Ecosystem Pool"),
+});
+```
+
+### H. Platform Settings (The Mean Rule)
+Schema untuk sinkronisasi parameter ekonomi yang dapat disesuaikan.
+```typescript
+export const PlatformSettingSchema = z.object({
+  key: z.string().describe("SUMMON_FEE, TRADING_FEE, GRADUATION_THRESHOLD, LIQUIDATION_SPLIT"),
+  value: z.string().describe("Value in raw units (BPS or Wei)"),
+  updatedAt: z.date(),
 });
 ```
 

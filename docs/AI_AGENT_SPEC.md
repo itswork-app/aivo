@@ -46,12 +46,18 @@ Eliza OS tidak membaca RPC secara langsung untuk semua hal guna efisiensi. Ia be
 
 ```mermaid
 graph TD
-    MonadLoop[Monad Network Transactions] --> RZUNA[RZUNA Indexer]
-    RZUNA -->|Clean Data| Eliza[Eliza OS Agent Core]
-    Eliza -->|Decisions| Actions[Actions: Buy/Sell/Post/Flag]
-    Actions -->|Transactions| ArenaContract[AivoArena.sol]
-    Actions -->|Updates| Interface[Next.js Terminal]
-    Actions -->|Alerts| Socials[X/Twitter & Discord]
+    JalurA[Jalur A: Arena Trades] --> RZUNA[RZUNA Indexer]
+    JalurB[Jalur B: Ambient Trades] --> RZUNA
+    RZUNA -->|TimescaleDB Analytics| Eliza[Eliza OS Agent Core]
+    
+    subgraph "The Sovereign Loop"
+        Eliza -->|Monitor Volume| Reaper[The Reaper Trigger]
+        Reaper -->|reclaimGraduateLiquidity| Vault[AivoVault.sol]
+        Eliza -->|Calculate Trust| Score[Real-time Trust Score]
+        Score -->|Labeling| UI[Next.js Terminal]
+    end
+
+    Eliza -->|Social Alerts| Socials[X/Twitter & Discord]
 ```
 
 ---
@@ -61,9 +67,9 @@ graph TD
 | Requirement | Description | Tech Stack |
 | :--- | :--- | :--- |
 | **Connectivity** | Ethers.js / Viem provider yang dioptimalkan untuk Monad. | Bun / TypeScript |
-| **Logic Layer** | Custom Brain/Knowledge base tentang Bonding Curve & MM. | Eliza OS Core |
-| **Data Feed** | WebSocket stream dari RZUNA Indexer untuk latency 0. | Redis / Bun |
-| **Memory** | Database untuk menyimpan sejarah interaksi dan PnL trader. | PostgreSQL / Drizzle |
+| **Logic Layer** | Custom Brain/Knowledge base tentang Dual-Track monitoring. | Eliza OS Core |
+| **Data Feed** | TimescaleDB analytic streams untuk deteksi anomali volume. | Postgres / Redis |
+| **Memory** | Database persisten untuk interaksi & PnL trader. | Postgres / Drizzle |
 
 ---
 

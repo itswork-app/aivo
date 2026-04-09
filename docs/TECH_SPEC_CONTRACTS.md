@@ -40,8 +40,8 @@ Mesin ekonomi yang mengelola fase perdagangan awal (*Bonding Curve*).
 Penjaga likuiditas dan eksekutor strategi *Real Yield*.
 - **Fungsi Utama**: Pengelolaan sisa likuiditas, otomatisasi penarikan LP (Graveyard), dan distribusi dividen MON kepada $AIVO stakers.
 - **Mechanics**:
-  - `reclaimArenaLiquidity()`: Dipicu jika token gagal mencapai target dalam 24 jam.
-  - `migrateToAmbient()`: Mekanisasi migrasi 1,000,000 MON + Token ke Ambient Finance Singleton (`CrocSwapDex`).
+  - `reclaimArenaLiquidity()`: Dipicu jika token gagal mencapai target dalam 7 hari.
+  - `migrateToAmbient()`: Mekanisasi migrasi 1,000,000 MON + Token ke Ambient Finance Singleton (`CrocSwapDex`) segera setelah target tercapai (Flash Graduation).
     - **Full Range Strategy**: Menjamin likuiditas dasar.
     - **Concentrated Depth**: Meningkatkan efisiensi modal di harga aktif.
   - `reclaimGraduateLiquidity()`: Dipicu jika volume di Ambient turun di bawah threshold selama 30 hari.
@@ -83,7 +83,7 @@ sequenceDiagram
 
     Creator->>Factory: summonToken(name, symbol) + 200 MON
     Factory->>Arena: deployArena(tokenAddress)
-    Note over Arena: Fase Bonding Curve (24h Window)
+    Note over Arena: Fase Bonding Curve (7-Day Deadline)
     
     rect rgb(240, 240, 240)
         Note right of Arena: SUCCESS PATH (Ambient Graduation)
@@ -94,7 +94,7 @@ sequenceDiagram
 
     rect rgb(255, 230, 230)
         Note right of Arena: FAILURE PATH (The Graveyard)
-        Arena->>Vault: timeout(24h)
+        Arena->>Vault: timeout(7d)
         Vault->>Vault: extractResidualMonad()
         Vault->>Vault: platformFee(20%)
         Vault->>Vault: ecosystemPool(80% -> 25/25/20/20/10)
@@ -110,8 +110,11 @@ sequenceDiagram
 | **Trading Fee** | 1.2% / 2.5% | Pajak utama. **2.5% di 60 detik pertama**, kemudian normal 1.2%. |
 | **MAX_GENESIS_BUY** | 5,000 MON | Batas maksimal pembelian awal kreator untuk mencegah monopoli. |
 | **Genesis Lockup** | 50% Supply | 50% dari pembelian awal dikunci hingga Graduation. |
-| **Summoning Fee** | 200 MON | Biaya masuk untuk perbendaharaan platform. |
-| **Graduation Threshold**| 1,000,000 MON | Likuiditas target sebelum migrasi otomatis ke DEX oleh Vault. |
+| **Summoning Fee** | 200 MON | Biaya masuk (100% Platform Revenue). |
+| **Graduation Threshold**| 1,000,000 MON | Likuiditas target sebelum migrasi otomatis (Immediate). |
+| **Graduation Tax** | 5,000 MON | Biaya migrasi ke DEX (100% Platform Revenue). |
+| **Arena Duration** | 7 Days | Batas waktu perdagangan aktif di Bonding Curve. |
+| **Liquidation (Fail)**| MON Cash Refund | Pengembalian modal kreator (75% position value) + Sita sisa MON Trader. |
 
 ---
 

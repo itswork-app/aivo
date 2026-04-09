@@ -100,7 +100,14 @@ Untuk konsistensi, kita mendefinisikan tipe data standar Monad:
 
 ---
 
-## 5. Build & Generation Strategy
+## 5. B2B & External Distribution
+Meskipun Gateway menyediakan REST API untuk integrasi umum, gRPC diakses secara langsung oleh partner B2B premium:
+- **Enterprise Data Feed**: Partner dapat berlangganan `StreamTrades` untuk mendapatkan raw trade data Monad secara real-time.
+- **AI Model-as-a-Service**: Partner dapat menggunakan `AgentService` untuk melakukan validasi trust score pada token mereka sendiri.
+
+---
+
+## 6. Build & Generation Strategy
 
 - **Repository**: Terpusat di `packages/proto`.
 - **Generation**: Menggunakan `buf generate` untuk menghasilkan:

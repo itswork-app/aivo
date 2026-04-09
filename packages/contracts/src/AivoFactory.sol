@@ -13,7 +13,7 @@ contract AivoFactory is Ownable {
     address[] public allTokens;
     mapping(address => bool) public isAivoToken;
 
-    event TokenCreated(address indexed token, address indexed creator, string name, string symbol);
+    event TokenCreated(address indexed token, address indexed creator, string name, string symbol, string metadataCID);
 
     constructor() Ownable(msg.sender) {}
 
@@ -28,7 +28,8 @@ contract AivoFactory is Ownable {
         string memory name,
         string memory symbol,
         uint256 initialSupply,
-        address creator
+        address creator,
+        string memory metadataCID
     ) external returns (address) {
         require(msg.sender == arena, "AivoFactory: Only Arena can create tokens");
         
@@ -37,13 +38,14 @@ contract AivoFactory is Ownable {
             symbol,
             initialSupply,
             address(this),
-            arena
+            arena,
+            metadataCID
         );
 
         allTokens.push(address(newToken));
         isAivoToken[address(newToken)] = true;
 
-        emit TokenCreated(address(newToken), creator, name, symbol);
+        emit TokenCreated(address(newToken), creator, name, symbol, metadataCID);
         return address(newToken);
     }
 

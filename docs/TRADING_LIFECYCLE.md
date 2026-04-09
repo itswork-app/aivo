@@ -19,6 +19,7 @@ Berikut adalah aliran data dari klik user hingga update grafik:
    - Melakukan persistensi data ke PostgreSQL.
    - Publikasi update harga baru ke **Redis Pub/Sub**.
 6. **Live Update**: Gateway (via WebSocket) menangkap publikasi Redis $\to$ Push data ke Terminal user. Terminal memperbarui candlestick secara instan.
+7. **The 7-Day Deadlock**: Jika Token tidak lulus dalam 7 hari, perdagangan dihentikan dan likuidasi MON-Cash dimulai (50% Lock Refund untuk Kreator, Sisa MON Sita untuk Vault).
 
 ---
 

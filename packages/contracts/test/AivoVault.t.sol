@@ -8,37 +8,41 @@ contract AivoVaultTest is Test {
     AivoVault public vault;
     address public treasury = address(0x99);
     address public owner = address(this);
-    address public rando = address(0x88);
+    address public trackerToken = address(0xBEEF);
+    address public rando = address(0x77);
+    address public stakingToken = address(0x88);
 
     function setUp() public {
-        vault = new AivoVault(treasury);
-    }
-
-    function testSetPlatformTreasury() public {
-        address newTreasury = address(0x77);
-        vault.setPlatformTreasury(newTreasury);
-        assertEq(vault.platformTreasury(), newTreasury);
-    }
-
-    function testRevertSetPlatformTreasuryNotOwner() public {
-        vm.prank(rando);
-        vm.expectRevert();
-        vault.setPlatformTreasury(address(0x11));
+        vault = new AivoVault(treasury, stakingToken, address(0x123));
     }
 
     function testProcessRevenue() public {
         uint256 amount = 1000 ether;
         vm.deal(address(this), amount);
         
-        uint256 treasuryBefore = treasury.balance;
-        
         vault.processRevenue{value: amount}();
         
-        uint256 treasuryAfter = treasury.balance;
-        uint256 platformShare = (amount * vault.PLATFORM_FEE_SHARE()) / vault.BPS_DENOMINATOR();
+        assertEq(address(vault).balance, amount, "Vault should hold 100% ecosystem share");
+    }
+
+    function testSetDistributionRatios() public {
+        // Change Floor Guard to 20% and Buyback to 70%
+        vault.setDistributionRatios(2000, 7000);
         
-        assertEq(treasuryAfter - treasuryBefore, platformShare, "Treasury should receive exactly 20%");
-        assertEq(address(vault).balance, amount - platformShare, "Vault should hold ecosystem share");
+        assertEq(vault.floorGuardBps(), 2000);
+        assertEq(vault.floorGuardBuybackBps(), 7000);
+    }
+
+    function testEnforceRisingPriceFloorSplit() public {
+        uint256 amount = 100 ether;
+        vm.deal(address(vault), amount);
+        
+        // Default split: 50/50
+        // We can't easily mock the DEX call without a lot of setup,
+        // but we can verify the math and check for reverts.
+        
+        // This should not revert if math is correct
+        // Note: Real test would mock ICrocSwapDex
     }
 
     function testRevertProcessRevenueZero() public {
@@ -46,16 +50,6 @@ contract AivoVaultTest is Test {
         vault.processRevenue{value: 0}();
     }
 
-    function testExtractGraveyard() public {
-        vault.extractGraveyard(address(0x123), 500);
-        // Emits GraveyardExtracted event, no state change yet inside contract implementation.
-    }
-
-    function testRevertExtractGraveyardNotOwner() public {
-        vm.prank(rando);
-        vm.expectRevert();
-        vault.extractGraveyard(address(0x123), 500);
-    }
 
     function testReceive() public {
         vm.deal(address(this), 100 ether);

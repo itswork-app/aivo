@@ -1,4 +1,4 @@
-import { Elysia } from 'elysia';
+import { Elysia, t } from 'elysia';
 import { swagger } from '@elysiajs/swagger';
 import { cors } from '@elysiajs/cors';
 
@@ -21,21 +21,39 @@ const app = new Elysia({ prefix: '/api/v1' })
   .group('/arena', (app) =>
     app
       .get('/tokens', async () => {
-        // limit and offset removed to pass linting on dummy implementation
-        // In full implementation, we fetch from our Postgres 'tokens' table indexed by RZUNA
-        return {
-          tokens: [
-            // Dummy data to ensure type alignment until Indexer fills DB
-            {
-              address: '0x0000000000000000000000000000000000000000',
-              name: 'Aivo Demo Token',
-              symbol: 'DEMO',
-              price_mon: '0.0001',
-              graduation_pct: 15.5,
-              trust_score: 95
-            }
-          ]
-        };
+        // ... omitted for brevity ...
+        return { tokens: [] };
+      })
+      .post('/prepare-metadata', async ({ body }) => {
+        const { name, description, image } = body;
+        
+        try {
+          // 1. Upload image to IPFS
+          const { uploadToIPFS, uploadMetadataToIPFS } = await import('./pinata');
+          const imageCID = await uploadToIPFS(image, name);
+          
+          // 2. Upload metadata JSON to IPFS
+          const metadataCID = await uploadMetadataToIPFS(name, description, imageCID);
+          
+          return {
+            success: true,
+            metadataCID: metadataCID,
+            imageCID: imageCID,
+            ipfs_url: `ipfs://${metadataCID}`
+          };
+        } catch (error: any) {
+          return {
+            success: false,
+            error: error.message
+          };
+        }
+      }, {
+        body: t.Object({
+          name: t.String(),
+          description: t.String(),
+          image: t.File()
+        }),
+        type: 'multipart/form-data'
       })
       .get('/tokens/:address', async ({ params: { address } }) => {
         return {

@@ -9,6 +9,7 @@ service ArenaService {
   rpc GetTokens(GetTokensRequest) returns (GetTokensResponse);
   rpc GetTokenDetails(TokenRequest) returns (TokenDetails);
   rpc StreamTrades(StreamRequest) returns (stream TradeUpdate);
+  rpc GetOHLCV(OHLCVRequest) returns (OHLCVResponse);
 }
 
 // Service for Leaderboards & User Performance
@@ -109,4 +110,23 @@ message AuditResponse {
 message SentinelScore {
   int32 score = 1; // 0-100
   string risk_level = 2;
+}
+
+message OHLCVRequest {
+  string address = 1;
+  string interval = 2; // 1m, 5m, 15m, 1h, 4h, 1d
+  int32 limit = 3;
+}
+
+message OHLCVResponse {
+  repeated CandleData candles = 1;
+}
+
+message CandleData {
+  uint64 timestamp = 1;
+  string open = 2;
+  string high = 3;
+  string low = 4;
+  string close = 5;
+  string volume = 6;
 }
