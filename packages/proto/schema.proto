@@ -1,13 +1,20 @@
 syntax = "proto3";
 
-package aivo;
+package aivo.v1;
 
 option go_package = "github.com/aivo/indexer/proto";
 
-// Service for Real-time Indexer Data
-service IndexerService {
+// Service for Real-time Arena Data
+service ArenaService {
+  rpc GetTokens(GetTokensRequest) returns (GetTokensResponse);
+  rpc GetTokenDetails(TokenRequest) returns (TokenDetails);
   rpc StreamTrades(StreamRequest) returns (stream TradeUpdate);
-  rpc GetTokenStats(TokenRequest) returns (TokenStats);
+}
+
+// Service for Leaderboards & User Performance
+service LeaderboardService {
+  rpc GetGlobalLeaderboard(LeaderboardRequest) returns (LeaderboardResponse);
+  rpc GetUserStats(UserRequest) returns (UserStats);
 }
 
 // Service for AI Agent Analysis
@@ -16,31 +23,82 @@ service AgentService {
   rpc GetSentinelScore(TokenRequest) returns (SentinelScore);
 }
 
+// --- Messages ---
+
+message GetTokensRequest {
+  string sort_by = 1; // popular, newest, graduation_progress
+  int32 limit = 2;
+  int32 offset = 3;
+}
+
+message GetTokensResponse {
+  repeated TokenSummary tokens = 1;
+}
+
+message TokenSummary {
+  string address = 1;
+  string name = 2;
+  string symbol = 3;
+  string price_mon = 4;
+  float graduation_pct = 5;
+  uint32 trust_score = 6;
+}
+
+message TokenRequest {
+  string address = 1;
+}
+
+message TokenDetails {
+  TokenSummary summary = 1;
+  string market_cap_mon = 2;
+  string total_volume_mon = 3;
+  string creator_address = 4;
+  uint64 holder_count = 5;
+}
+
 message StreamRequest {
-  string filter = 1;
+  string filter = 1; // e.g. token_address
 }
 
 message TradeUpdate {
   string token_id = 1;
   string user = 2;
-  string side = 3;
+  string side = 3; // BUY/SELL
   string amount_mon = 4;
-  uint64 block_number = 5;
+  string amount_token = 5;
+  uint64 block_number = 6;
+  string tx_hash = 7;
 }
 
-message TokenRequest {
-  string token_id = 1;
+message LeaderboardRequest {
+  string season_id = 1;
+  string category = 2; // warriors, strategists, summoners, support
 }
 
-message TokenStats {
-  string price_mon = 1;
-  string market_cap_mon = 2;
-  uint64 holder_count = 3;
+message LeaderboardResponse {
+  repeated LeaderboardEntry entries = 1;
+}
+
+message LeaderboardEntry {
+  string wallet_address = 1;
+  string username = 2;
+  string score = 3;
+  uint32 rank = 4;
+}
+
+message UserRequest {
+  string wallet_address = 1;
+}
+
+message UserStats {
+  string wallet_address = 1;
+  string total_xp = 2;
+  uint32 level = 3;
+  uint32 stars = 4;
 }
 
 message AuditRequest {
-  string token_id = 1;
-  string contract_code = 2;
+  string address = 1;
 }
 
 message AuditResponse {

@@ -37,7 +37,7 @@ graph TB
 | **PvP Arena** | 1.2% Trading Fee. | **0.7% Platform Revenue**, 0.5% Ecosystem Pool (25/25/20/20/10). |
 | **Graduation** | One-time Migration Tax. | **5,000 MON Platform Revenue.** |
 | **B2B Service** | API/SDK Subscription. | **50% Platform Revenue**, 50% $AIVO Buy-back & **Time-Lock**. |
-| **The Graveyard** | Sisa Likuiditas (MONAD). | **20% Platform Fee**, 80% Ecosystem Pool ($AIVO 25/25/20/20/10). |
+| **The Graveyard** | Sisa Likuiditas (MONAD) & Locked Tokens. | **20% Platform Fee**, 80% Ecosystem Pool ($AIVO 25/25/20/20/10). *Kreator Gagal mendapatkan 50% Refund dari token terkunci.* |
 | **Post-Graduate Fee** | Pajak Protocol 0.5%. | **0.3% Platform Revenue**, 0.2% Ecosystem Pool (25/25/20/20/10). |
 | **LP Management** | Fee dari DEX Luar. | **20% Platform Fee (Murni)**, 80% $AIVO Stakers. |
 
@@ -47,8 +47,10 @@ Ini adalah jantung dari ekonomi $AIVO. Sisa likuiditas (MONAD) dari token yang m
 **A. Di Fase Arena (Token Gagal Lulus)**
 Jika token gagal mencapai target dalam 24 jam, seluruh sisa MON di bonding curve ditarik:
 - **20% Platform Fee**: Revenue murni perbendaharaan.
-- **80% Ecosystem Pool ($AIVO)**:
-  - **Socialized Rewards**: Dibagikan 25/25/20/20/10 (Warriors, Strategists, Support, Summoners, Floor Guard).
+- **80% Ecosystem Pool ($AIVO)**: Dana dibagikan 25/25/20/20/10 (Warriors, Strategists, Support, Summoners, Floor Guard).
+- **Creator Justice (Locked Tokens)**: 
+    - 50% dari token yang terkunci dikembalikan ke Kreator (*Soft Landing*).
+    - 50% sisanya disita protokol (dibagi 20% Platform / 80% Ecosystem).
 
 **B. Di Fase Post-Graduate (Token Lulus Tapi Mati)**
 Jika token sudah di DEX luar (Managed LP) tapi volume perdagangan < threshold selama 30 hari:
@@ -139,9 +141,9 @@ Semua service wajib mengikuti skema penulisan berikut:
 
 ## 8. STRATEGI MITIGASI RISIKO
 
-- **In-Game Volatility Control**: Penggunaan Kurva Linear dengan 50,000 MON Virtual sebagai **Bantalan (Cushion)** harga untuk mencegah *dumping* ekstrim.
-- **Honeypot-Proof Standard**: Semua token lahir dari `AivoFactory` menggunakan template ERC20 yang tidak bisa dimodifikasi oleh kreator (Fixed Tax, No Blacklists, No Renounce-scams).
-- **Creator Dump**: Jika creator membuang token secara masif, jatah Summoners mereka dapat dibekukan atau dialokasikan ulang ke pilar Support.
+- **In-Game Volatility Control**: Penggunaan Kurva Linear (19x Curve) dengan harga awal 0.0001 MON untuk stabilitas.
+- **Honeypot-Proof Standard**: Semua token lahir dari `AivoFactory` menggunakan template ERC20 yang tidak bisa dimodifikasi oleh kreator.
+- **Creator Commitment**: Penguncian 50% token pembelian awal yang hanya lepas saat Graduation, dengan sistem penalti penyitaan 50% (dari lock) jika gagal.
 - **Liquidity Management**: LP proyek yang lulus tidak dibakar, tetapi dikelola oleh AivoVault. Jika token inaktif 30 Hari, mekanisme Graveyard (B) akan diaktifkan secara otomatis (The Liquidity Reclamation).
 - **The Judicial Governance**: Menggunakan filosofi **"Docs as Law, CI/CD as Judge"**. Tidak ada kode yang naik ke produksi tanpa melewati pengadilan otomatis GitHub Actions (Lint, Test, Invariant).
 

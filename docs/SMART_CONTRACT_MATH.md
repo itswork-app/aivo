@@ -59,6 +59,19 @@ Jika `block.timestamp > launchTime + 60s`:
 
 ---
 
+## 3.5. Genesis Buy Dynamics (The Commitment Protocol)
+Untuk memastikan kreator memiliki *skin in the game* dan mencegah manipulasi harga awal:
+- **Mandatory Genesis Buy**: Kreator wajib melakukan pembelian awal.
+- **50% Genesis Lock**: 50% dari token pembelian awal dikunci di kontrak `AivoArena`.
+- **Skenario Lulus (Graduation)**: 100% token yang terkunci dilepaskan sepenuhnya ke Kreator saat migrasi ke DEX.
+- **Skenario Gagal (Graveyard/Partial Seizure)**: 
+    - **50% dari Locked**: Dikembalikan ke Kreator (*Soft Landing*).
+    - **50% sisanya dari Locked**: Disita oleh protokol dan dibagi sesuai hukum **Sovereign Loop**:
+        - **20% Platform Treasury**.
+        - **80% Ecosystem Reward Pool**.
+
+---
+
 ## 4. Graduation & Ambient Migration Math
 Token dianggap lulus jika total MON yang terkumpul di dalam kontrak (setelah dikurangi fee) mencapai target:
 $$MON_{Pool} \ge 1,000,000 \, \text{MON}$$

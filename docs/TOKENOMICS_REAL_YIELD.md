@@ -35,7 +35,7 @@ Setiap MON yang masuk ke platform melalui Trading Fee atau Graveyard dialokasika
 
 ### B. Graveyard Extraction (The Sovereign Loop)
 - **20% Platform Management Fee (Revenue)**.
-- **80% Ecosystem $AIVO Reward Pool**: Dana dari Graveyard (MON) digunakan untuk membeli $AIVO di market dan dibagikan dengan proporsi:
+- **80% Ecosystem $AIVO Reward Pool**: Dana dari Graveyard (MON) dan hasil penyitaan kedaulatan (50% dari Locked Creator tokens pada proyek gagal) digunakan untuk membeli $AIVO di market dan dibagikan dengan proporsi:
     - **25% The Warriors** (Volume Weighted).
     - **25% The Strategists** (PnL Weighted).
     - **20% The Support** ($AIVO Stakers).
