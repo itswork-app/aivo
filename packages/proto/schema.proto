@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package aivo;
+
+option go_package = "github.com/aivo/indexer/proto";
+
+// Service for Real-time Indexer Data
+service IndexerService {
+  rpc StreamTrades(StreamRequest) returns (stream TradeUpdate);
+  rpc GetTokenStats(TokenRequest) returns (TokenStats);
+}
+
+// Service for AI Agent Analysis
+service AgentService {
+  rpc RequestAudit(AuditRequest) returns (AuditResponse);
+  rpc GetSentinelScore(TokenRequest) returns (SentinelScore);
+}
+
+message StreamRequest {
+  string filter = 1;
+}
+
+message TradeUpdate {
+  string token_id = 1;
+  string user = 2;
+  string side = 3;
+  string amount_mon = 4;
+  uint64 block_number = 5;
+}
+
+message TokenRequest {
+  string token_id = 1;
+}
+
+message TokenStats {
+  string price_mon = 1;
+  string market_cap_mon = 2;
+  uint64 holder_count = 3;
+}
+
+message AuditRequest {
+  string token_id = 1;
+  string contract_code = 2;
+}
+
+message AuditResponse {
+  string status = 1;
+  string report_url = 2;
+}
+
+message SentinelScore {
+  int32 score = 1; // 0-100
+  string risk_level = 2;
+}
