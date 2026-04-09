@@ -11,7 +11,8 @@
     "lint": "biome lint .",
     "format": "biome format . --write",
     "check": "biome check . --apply",
-    "test": "turbo run test"
+    "test": "turbo run test",
+    "guardian": "./scripts/guardian.sh"
   },
   "devDependencies": {
     "@biomejs/biome": "latest",
