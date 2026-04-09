@@ -11,18 +11,26 @@ No files changed, compilation skipped
   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
 
 [1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
- [1m[94m--> [0msrc/AivoToken.sol:5:8
-  [1m[94m|[0m
-[1m[94m5[0m [1m[94m|[0m import "@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol";
-  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
-  [1m[94m|[0m
-  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
-
-[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
  [1m[94m--> [0mtest/AivoArena.t.sol:4:8
   [1m[94m|[0m
 [1m[94m4[0m [1m[94m|[0m import "forge-std/Test.sol";
   [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0msrc/AivoFactory.sol:4:8
+  [1m[94m|[0m
+[1m[94m4[0m [1m[94m|[0m import "@openzeppelin/contracts/access/Ownable.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0msrc/AivoToken.sol:5:8
+  [1m[94m|[0m
+[1m[94m5[0m [1m[94m|[0m import "@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
   [1m[94m|[0m
   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
 
@@ -43,6 +51,22 @@ No files changed, compilation skipped
    [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable\https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable]8;;\
 
 [1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/AivoArena.t.sol:5:8
+  [1m[94m|[0m
+[1m[94m5[0m [1m[94m|[0m import "../src/AivoArena.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0msrc/AivoFactory.sol:5:8
+  [1m[94m|[0m
+[1m[94m5[0m [1m[94m|[0m import "./AivoToken.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
  [1m[94m--> [0msrc/AivoVault.sol:4:8
   [1m[94m|[0m
 [1m[94m4[0m [1m[94m|[0m import "@openzeppelin/contracts/access/Ownable.sol";
@@ -51,17 +75,17 @@ No files changed, compilation skipped
   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
 
 [1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
- [1m[94m--> [0msrc/AivoFactory.sol:4:8
+ [1m[94m--> [0mtest/AivoArena.t.sol:6:8
   [1m[94m|[0m
-[1m[94m4[0m [1m[94m|[0m import "@openzeppelin/contracts/access/Ownable.sol";
-  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[1m[94m6[0m [1m[94m|[0m import "../src/AivoFactory.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^[0m
   [1m[94m|[0m
   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
 
 [1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
- [1m[94m--> [0mtest/AivoArena.t.sol:5:8
+ [1m[94m--> [0mtest/AivoArena.t.sol:7:8
   [1m[94m|[0m
-[1m[94m5[0m [1m[94m|[0m import "../src/AivoArena.sol";
+[1m[94m7[0m [1m[94m|[0m import "../src/AivoVault.sol";
   [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^[0m
   [1m[94m|[0m
   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
@@ -91,14 +115,6 @@ No files changed, compilation skipped
   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
 
 [1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
- [1m[94m--> [0msrc/AivoFactory.sol:5:8
-  [1m[94m|[0m
-[1m[94m5[0m [1m[94m|[0m import "./AivoToken.sol";
-  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^[0m
-  [1m[94m|[0m
-  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
-
-[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
  [1m[94m--> [0msrc/AivoArena.sol:6:8
   [1m[94m|[0m
 [1m[94m6[0m [1m[94m|[0m import "./AivoFactory.sol";
@@ -114,6 +130,14 @@ No files changed, compilation skipped
   [1m[94m|[0m
   [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
 
+[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
+ [1m[94m--> [0mtest/AivoArena.t.sol:8:8
+  [1m[94m|[0m
+[1m[94m8[0m [1m[94m|[0m import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
+
 [1m[92mnote[screaming-snake-case-immutable][0m[1m: immutables should use SCREAMING_SNAKE_CASE[0m
   [1m[94m--> [0msrc/AivoArena.sol:32:34
    [1m[94m|[0m
@@ -122,22 +146,6 @@ No files changed, compilation skipped
    [1m[94m|[0m
    [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable\https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable]8;;\
 
-[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
- [1m[94m--> [0mtest/AivoArena.t.sol:6:8
-  [1m[94m|[0m
-[1m[94m6[0m [1m[94m|[0m import "../src/AivoFactory.sol";
-  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^[0m
-  [1m[94m|[0m
-  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
-
-[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
- [1m[94m--> [0mtest/AivoArena.t.sol:7:8
-  [1m[94m|[0m
-[1m[94m7[0m [1m[94m|[0m import "../src/AivoVault.sol";
-  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^[0m
-  [1m[94m|[0m
-  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
-
 [1m[33mwarning[erc20-unchecked-transfer][0m[1m: ERC20 'transfer' and 'transferFrom' calls should check the return value[0m
    [1m[94m--> [0msrc/AivoArena.sol:105:13
     [1m[94m|[0m
@@ -145,14 +153,6 @@ No files changed, compilation skipped
     [1m[94m|[0m             [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
     [1m[94m|[0m
     [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer\https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer]8;;\
-
-[1m[92mnote[unaliased-plain-import][0m[1m: use named imports '{A, B}' or alias 'import ".." as X'[0m
- [1m[94m--> [0mtest/AivoArena.t.sol:8:8
-  [1m[94m|[0m
-[1m[94m8[0m [1m[94m|[0m import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
-  [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
-  [1m[94m|[0m
-  [1m[94m= [0m[1mhelp[0m: ]8;;https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import\https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import]8;;\
 
 [1m[33mwarning[erc20-unchecked-transfer][0m[1m: ERC20 'transfer' and 'transferFrom' calls should check the return value[0m
    [1m[94m--> [0msrc/AivoArena.sol:131:9
