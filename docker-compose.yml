@@ -17,5 +17,38 @@ services:
     ports:
       - "6379:6379"
 
+  prometheus:
+    image: prom/prometheus:latest
+    restart: always
+    volumes:
+      - ./packages/config/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana:latest
+    restart: always
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - ./packages/config/grafana/provisioning:/etc/grafana/provisioning
+    ports:
+      - "3000:3000"
+
+  loki:
+    image: grafana/loki:latest
+    restart: always
+    volumes:
+      - ./packages/config/loki/loki-config.yml:/etc/loki/local-config.yaml
+    ports:
+      - "3100:3100"
+
+  promtail:
+    image: grafana/promtail:latest
+    restart: always
+    volumes:
+      - /var/log:/var/log
+      - ./packages/config/promtail/promtail-config.yml:/etc/promtail/config.yml
+
 volumes:
   db_data:

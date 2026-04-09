@@ -37,7 +37,7 @@ graph TB
 | **PvP Arena** | 1.2% Trading Fee. | **0.7% Platform Revenue**, 0.3% Pool, 0.2% Creator. |
 | **Graduation** | One-time Migration Tax. | **5,000 MON Platform Revenue.** |
 | **B2B Service** | API/SDK Subscription. | **50% Platform Revenue**, 50% $AIVO Buy-back & **Time-Lock**. |
-| **The Graveyard** | Sisa Likuiditas (MONAD). | **20% Platform Fee**, 30% Pool, 50% $AIVO. |
+| **The Graveyard** | Sisa Likuiditas (MONAD). | **20% Platform Fee**, 80% Ecosystem Pool ($AIVO 30/30/20/20). |
 | **Post-Graduate Fee** | Pajak Protocol 0.5%. | **0.3% Platform Revenue**, 0.1% LP, 0.1% Creator. |
 | **LP Management** | Fee dari DEX Luar. | **20% Platform Fee (Murni)**, 80% $AIVO Stakers. |
 
@@ -69,9 +69,14 @@ Token $AIVO adalah pusat gravitasi. Semua aktivitas di platform harus memperkuat
 ## 5. LOGIKA PERMAINAN (Ranked 30 Hari)
 
 - **Siklus**: 1 Musim = 30 Hari.
-- **Rank (PnL)**: Warrior → Epic → Mythic (Berdasarkan profit bersih).
-- **Level (XP)**: Berdasarkan volume transaksi (Multiplier hadiah).
-- **Anti-Cheat**: Pajak 1% memastikan wash trading (trading ke diri sendiri) hanya akan menghabiskan modal pelaku, bukan memberikan keuntungan.
+- **Siklus**: 1 Musim = 30 Hari.
+- **The 4 Pillars (Rewards 30/30/20/20 in $AIVO)**:
+    - **The Warriors (30%)**: Berdasarkan **Trading Volume**. Peringkat kontribusi likuiditas.
+    - **The Strategists (30%)**: Berdasarkan **Net PnL**. Peringkat efisiensi strategi trading.
+    - **The Support (20%)**: Berdasarkan **$AIVO Staking**. Kontribusi stabilitas harga token platform.
+    - **The Summoners (20%)**: Berdasarkan **Creation Success**. Performa token yang diciptakan.
+- **Rank Progression**: Warrior → Epic → Mythic (Berlaku untuk seluruh pilar).
+- **Consolidated Rewards**: Seluruh hadiah didistribusikan eksklusif dalam bentuk **$AIVO**.
 
 ## 6. INFRASTRUKTUR TEKNIS (The Tech Stack)
 

@@ -34,10 +34,13 @@ Setiap MON yang masuk ke platform melalui Trading Fee atau Graveyard dialokasika
     - 0.3% Ranked Prize Pool.
     - 0.2% Creator Royalty.
 
-### B. Graveyard Extraction (20% House Edge)
+### B. Graveyard Extraction (The Ecosystem Fuel)
 - **20% Platform Management Fee (Revenue)**.
-- **30% Ranked Prize Pool**.
-- **50% $AIVO Support Core** (25% Real Yield, 25% Auto-LP).
+- **80% Ecosystem $AIVO Reward Pool**: Dana dari Graveyard (MON) digunakan untuk membeli $AIVO di market dan dibagikan dengan proporsi:
+    - **30% The Warriors** (Volume Weighted).
+    - **30% The Strategists** (PnL Weighted).
+    - **20% The Support** ($AIVO Stakers).
+    - **20% The Summoners** (Creator Success Score).
 
 ### C. Post-Graduation Revenue (The Managed LP)
 Ketika token sudah lulus dan berada di DEX luar:
@@ -59,10 +62,13 @@ Pemegang $AIVO yang melakukan staking tidak mendapatkan "token baru" (Inflasi), 
 - **Calculation**: Reward User = `(Total MON Divident) * (User Staked Amount / Total Staked)`.
 - **Claim Frequency**: Real-time accrual, dapat diklaim kapan saja (Claimable MON).
 
-### 5. Ranked Prize Pool Distribution (WRS Model)
-Berbeda dengan staking, hadiah dari **Prize Pool** (Graveyard & Fees) dibagikan berdasarkan performa trading di akhir musim:
-- **Formula**: `Jatah_User = (WRS_User / Total_WRS_Tier) * Jatah_Pool_Tier`.
-- **WRS Factors**: PnL (70%), Volume (30%), Rank Multiplier, and Level Bonus.
+### 5. Ranked & Airdrop Distribution (30/30/20/20 $AIVO Model)
+Seluruh hadiah (Graveyard & Fees) dan Airdrop dibagikan eksklusif dalam bentuk **$AIVO** berdasarkan empat pilar keahlian:
+
+1. **The Warriors (30%)**: Hadiah bagi penggerak likuiditas (Volume).
+2. **The Strategists (30%)**: Hadiah bagi otak di balik profit (PnL).
+3. **The Support (20%)**: Hadiah bagi penjaga stabilitas ($AIVO Stakers).
+4. **The Summoners (20%)**: Hadiah bagi arsitek ekosistem (Creators).
 
 ---
 

@@ -215,6 +215,24 @@ export const GamificationProfileSchema = z.object({
   nextLevelXp: z.string(),
   highestRank: RankTierSchema,
   totalSeasonsPlayed: z.number().int().default(0),
+
+  // 30/30/20/20 Pillars Metrics
+  warriorMetrics: z.object({
+    totalVolume: z.string(),
+    tradeCount: z.number(),
+  }),
+  strategistMetrics: z.object({
+    netPnl: z.string(),
+    winRate: z.number(),
+  }),
+  supportMetrics: z.object({
+    totalStakedAivo: z.string(),
+    stakingDurationDays: z.number(),
+  }),
+  summonerMetrics: z.object({
+    creatorScore: z.number(),
+    tokensCreatedCount: z.number(),
+  }),
 });
 
 export const SeasonParticipantSchema = z.object({
